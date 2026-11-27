@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jewel Bloom — 试玩模版统一工作台</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 15%, #23283a 0%, #10121a 100%);
+        color: #f3f4f6;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Top Unified Navigation Bar */
+      .topbar {
+        height: 50px;
+        flex-shrink: 0;
+        padding: 0 14px;
+        background: rgba(16, 19, 28, 0.96);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #34d399;
+        box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+      }
+      .tabs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+      }
+      .tab-btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        color: #d1d5db;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 140ms ease;
+      }
+      .tab-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+      .tab-btn.active {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border-color: rgba(52, 211, 153, 0.6);
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .action-btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        color: #e5e7eb;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 5px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 140ms ease;
+      }
+      .action-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .action-btn.danger {
+        color: #fca5a5;
+        border-color: rgba(248, 113, 113, 0.25);
+      }
+
+      /* Main Workspace Area */
+      .workspace {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+        width: 100%;
+      }
+      .studio-frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: none;
+        background: #12141c;
+      }
+      .studio-frame.active {
+        display: block;
+      }
+
+      /* Template Picker Landing View */
+      .picker-view {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        gap: 24px;
+        overflow-y: auto;
+      }
+      .picker-view.hidden {
+        display: none;
+      }
+      .picker-head {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .picker-head h1 {
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .picker-head p {
+        font-size: 13px;
+        color: #9ca3af;
+      }
+      .card-grid {
+        width: 100%;
+        max-width: 920px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+      }
+      .tpl-card {
+        text-align: left;
+        padding: 20px;
+        border-radius: 18px;
+        background: rgba(26, 30, 44, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+      }
+      .tpl-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(52, 211, 153, 0.65);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      }
+      .tpl-badge {
+        display: inline-block;
+        align-self: flex-start;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(52, 211, 153, 0.16);
+        color: #6ee7b7;
+        border: 1px solid rgba(52, 211, 153, 0.3);
+      }
+      .tpl-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .tpl-desc {
+        font-size: 12px;
+        color: #9ca3af;
+        line-height: 1.5;
+      }
+      .tpl-enter {
+        margin-top: auto;
+        padding-top: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #34d399;
+      }
+
+      /* Password Gate Overlay */
+      .auth-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: radial-gradient(circle at 50% 25%, #23283a 0%, #0f1118 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .auth-gate.hidden {
+        display: none;
+      }
+      .auth-card {
+        width: 100%;
+        max-width: 360px;
+        padding: 28px 24px 24px;
+        border-radius: 20px;
+        background: rgba(24, 28, 40, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+      }
+      .auth-badge {
+        display: inline-flex;
+        align-self: center;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #6ee7b7;
+        background: rgba(52, 211, 153, 0.14);
+        border: 1px solid rgba(52, 211, 153, 0.3);
+      }
+      .auth-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .auth-sub {
+        font-size: 12px;
+        color: #9ca3af;
+        line-height: 1.5;
+      }
+      .auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .auth-input {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 11px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        font-size: 14px;
+        outline: none;
+        text-align: center;
+        letter-spacing: 0.04em;
+      }
+      .auth-input:focus {
+        border-color: #34d399;
+      }
+      .auth-btn {
+        width: 100%;
+        padding: 11px 14px;
+        border: none;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+      }
+      .auth-btn:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .auth-error {
+        min-height: 16px;
+        font-size: 12px;
+        color: #fca5a5;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Unified AES-256-GCM Access Gate -->
+    <div id="auth-gate" class="auth-gate">
+      <div class="auth-card">
+        <span class="auth-badge">🔒 AES-256 加密保护</span>
+        <div class="auth-title">Jewel Bloom 试玩模版中心</div>
+        <div class="auth-sub">输入统一访问密码，解锁并切换全部 3 个试玩工作台</div>
+        <form id="auth-form" class="auth-form">
+          <input
+            id="auth-password"
+            class="auth-input"
+            type="password"
+            placeholder="请输入访问密码"
+            autocomplete="current-password"
+            required
+          />
+          <button id="auth-submit" class="auth-btn" type="submit">解锁进入</button>
+        </form>
+        <div id="auth-error" class="auth-error"></div>
+      </div>
+    </div>
+
+    <!-- Top Switcher Bar -->
+    <header class="topbar">
+      <div id="home-btn" class="brand" title="返回模版选择首页">
+        <span class="brand-dot"></span>
+        <span>Jewel Bloom 试玩模版中心</span>
+      </div>
+      <nav id="tabs" class="tabs" aria-label="试玩模版切换"></nav>
+      <div class="actions">
+        <button id="reload-tab-btn" class="action-btn" type="button" style="display:none">刷新当前模版</button>
+        <a id="open-ext-btn" class="action-btn" href="#" target="_blank" rel="noopener" style="display:none">新窗口打开</a>
+        <button id="lock-btn" class="action-btn danger" type="button">锁定</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="workspace" class="workspace">
+      <section id="picker-view" class="picker-view">
+        <div class="picker-head">
+          <h1>选择要迭代的试玩模版</h1>
+          <p>切换模版时会自动保留当前工作台状态，无需重复输入密码</p>
+        </div>
+        <div id="card-grid" class="card-grid"></div>
+      </section>
+    </main>
+
+    <script>
+      const SESSION_KEY = 'jb_studio_unlock_pw';
+      const authGate = document.getElementById('auth-gate');
+      const authForm = document.getElementById('auth-form');
+      const authPasswordInput = document.getElementById('auth-password');
+      const authSubmitBtn = document.getElementById('auth-submit');
+      const authErrorEl = document.getElementById('auth-error');
+      const homeBtn = document.getElementById('home-btn');
+      const tabsEl = document.getElementById('tabs');
+      const workspaceEl = document.getElementById('workspace');
+      const pickerView = document.getElementById('picker-view');
+      const cardGrid = document.getElementById('card-grid');
+      const reloadTabBtn = document.getElementById('reload-tab-btn');
+      const openExtBtn = document.getElementById('open-ext-btn');
+      const lockBtn = document.getElementById('lock-btn');
+
+      let encryptedBuf = null;
+      let templates = [];
+      let activeId = null;
+      const frames = new Map();
+
+      async function getEncryptedBuf() {
+        if (encryptedBuf) return encryptedBuf;
+        const res = await fetch('./hub.enc?t=' + Date.now());
+        if (!res.ok) throw new Error('无法加载加密配置');
+        encryptedBuf = await res.arrayBuffer();
+        return encryptedBuf;
+      }
+
+      async function decryptHubConfig(password) {
+        const raw = new Uint8Array(await getEncryptedBuf());
+        const salt = raw.slice(0, 16);
+        const iv = raw.slice(16, 28);
+        const ctAndTag = raw.slice(28);
+        const baseKey = await crypto.subtle.importKey(
+          'raw',
+          new TextEncoder().encode(password),
+          'PBKDF2',
+          false,
+          ['deriveKey']
+        );
+        const aesKey = await crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt, iterations: 200000, hash: 'SHA-256' },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, ctAndTag);
+        return JSON.parse(new TextDecoder().decode(plain));
+      }
+
+      function showHome() {
+        activeId = null;
+        pickerView.classList.remove('hidden');
+        reloadTabBtn.style.display = 'none';
+        openExtBtn.style.display = 'none';
+        frames.forEach((f) => f.classList.remove('active'));
+        tabsEl.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      }
+
+      function selectTemplate(id) {
+        const tpl = templates.find((t) => t.id === id);
+        if (!tpl) return;
+        activeId = id;
+        pickerView.classList.add('hidden');
+        reloadTabBtn.style.display = 'inline-block';
+        openExtBtn.style.display = 'inline-block';
+        openExtBtn.href = tpl.url;
+
+        tabsEl.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.id === id);
+        });
+
+        frames.forEach((f, fid) => f.classList.toggle('active', fid === id));
+
+        if (!frames.has(id)) {
+          const iframe = document.createElement('iframe');
+          iframe.className = 'studio-frame active';
+          iframe.src = tpl.url;
+          iframe.title = tpl.name;
+          iframe.allow = 'autoplay; clipboard-write';
+          workspaceEl.appendChild(iframe);
+          frames.set(id, iframe);
+        }
+      }
+
+      function renderHubUi() {
+        tabsEl.innerHTML = '';
+        cardGrid.innerHTML = '';
+
+        templates.forEach((tpl) => {
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.className = 'tab-btn';
+          tab.dataset.id = tpl.id;
+          tab.textContent = `${tpl.badge} · ${tpl.shortName}`;
+          tab.addEventListener('click', () => selectTemplate(tpl.id));
+          tabsEl.appendChild(tab);
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'tpl-card';
+          card.innerHTML = `
+            <span class="tpl-badge">${tpl.badge}</span>
+            <div class="tpl-name">${tpl.name}</div>
+            <div class="tpl-desc">${tpl.desc}</div>
+            <div class="tpl-enter">进入工作台 →</div>
+          `;
+          card.addEventListener('click', () => selectTemplate(tpl.id));
+          cardGrid.appendChild(card);
+        });
+
+        showHome();
+      }
+
+      async function tryUnlock(password, silent = false) {
+        if (!password) return;
+        authSubmitBtn.disabled = true;
+        authSubmitBtn.textContent = '验证中...';
+        if (!silent) authErrorEl.textContent = '';
+        try {
+          const cfg = await decryptHubConfig(password);
+          // Share unlock key on same origin so paint-bubble-studio auto-unlocks with zero second login
+          sessionStorage.setItem(SESSION_KEY, password);
+          templates = cfg.templates || [];
+          renderHubUi();
+          authGate.classList.add('hidden');
+          authPasswordInput.value = '';
+        } catch {
+          sessionStorage.removeItem(SESSION_KEY);
+          if (!silent) authErrorEl.textContent = '密码错误，请重新输入';
+        } finally {
+          authSubmitBtn.disabled = false;
+          authSubmitBtn.textContent = '解锁进入';
+        }
+      }
+
+      authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        void tryUnlock(authPasswordInput.value);
+      });
+
+      homeBtn.addEventListener('click', showHome);
+
+      reloadTabBtn.addEventListener('click', () => {
+        if (!activeId || !frames.has(activeId)) return;
+        const tpl = templates.find((t) => t.id === activeId);
+        if (!tpl) return;
+        const f = frames.get(activeId);
+        const sep = tpl.url.includes('?') ? '&' : '?';
+        f.src = `${tpl.url}${sep}t=${Date.now()}`;
+      });
+
+      lockBtn.addEventListener('click', () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        frames.forEach((f) => f.remove());
+        frames.clear();
+        templates = [];
+        activeId = null;
+        tabsEl.innerHTML = '';
+        cardGrid.innerHTML = '';
+        authErrorEl.textContent = '';
+        authGate.classList.remove('hidden');
+        authPasswordInput.focus();
+      });
+
+      const savedPw = sessionStorage.getItem(SESSION_KEY);
+      if (savedPw) {
+        void tryUnlock(savedPw, true);
+      } else {
+        authPasswordInput.focus();
+      }
+    </script>
+  </body>
+</html>
