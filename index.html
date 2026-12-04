@@ -402,8 +402,17 @@
     <script>
       const SESSION_KEY = 'jb_studio_unlock_pw';
       const SESSION_EMAIL_KEY = 'jb_studio_unlock_email';
+      const TPL1_LOCAL_HASH_KEY = 'jb_studio_auth_v1'; // jewel-bloom-playable-studio (SHA-256 hex)
+      const TPL2_SESSION_PW_KEY = 'jb_studio_pwd_v1';  // jewel-bloom-shoot-reveal-studio
       const ALLOWED_EMAIL_RE = /^[^\s@]+@castbox\.fm$/i;
       const DOMAIN_SECRET = '@castbox.fm::jb-hub-v1';
+
+      async function sha256Hex(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
 
       const authGate = document.getElementById('auth-gate');
       const authForm = document.getElementById('auth-form');
@@ -582,7 +591,15 @@
           const studioKey = cfg.studioKey || password;
           unlockedPassword = studioKey;
           window.__JB_HUB_PW__ = studioKey;
-          sessionStorage.setItem(SESSION_KEY, studioKey);
+          // Sync unlock keys for ALL 3 child templates on the shared github.io origin
+          const hashHex = await sha256Hex(studioKey);
+          try {
+            localStorage.setItem(TPL1_LOCAL_HASH_KEY, hashHex);
+            sessionStorage.setItem(TPL2_SESSION_PW_KEY, studioKey);
+            sessionStorage.setItem(SESSION_KEY, studioKey);
+          } catch {
+            // Ignore storage quota errors
+          }
           if (isEmailLogin) {
             sessionStorage.setItem(SESSION_EMAIL_KEY, cleanEmail);
             userPillEl.textContent = cleanEmail;
@@ -649,8 +666,14 @@
       lockBtn.addEventListener('click', () => {
         unlockedPassword = '';
         delete window.__JB_HUB_PW__;
-        sessionStorage.removeItem(SESSION_KEY);
-        sessionStorage.removeItem(SESSION_EMAIL_KEY);
+        try {
+          localStorage.removeItem(TPL1_LOCAL_HASH_KEY);
+          sessionStorage.removeItem(TPL2_SESSION_PW_KEY);
+          sessionStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(SESSION_EMAIL_KEY);
+        } catch {
+          // Ignore
+        }
         userPillEl.style.display = 'none';
         frames.forEach((f) => f.remove());
         frames.clear();
