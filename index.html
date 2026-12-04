@@ -15,70 +15,75 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background: radial-gradient(circle at 50% 15%, #23283a 0%, #10121a 100%);
-        color: #f3f4f6;
+        background: radial-gradient(circle at 30% 20%, #fffaf0 0%, #efe3cb 100%);
+        color: #2d241b;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", sans-serif;
         display: flex;
         flex-direction: column;
       }
 
-      /* Top Unified Navigation Bar */
+      /* Top Unified Navigation Bar (Template 2 warm cream-gold style) */
       .topbar {
-        height: 50px;
+        height: 52px;
         flex-shrink: 0;
-        padding: 0 14px;
-        background: rgba(16, 19, 28, 0.96);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0 16px;
+        background: linear-gradient(135deg, #fffaf0 0%, #fcefd2 100%);
+        border-bottom: 1px solid #e5d4b3;
+        box-shadow: 0 2px 12px rgba(72, 48, 16, 0.06);
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
+        z-index: 10;
       }
       .brand {
         display: flex;
         align-items: center;
         gap: 8px;
-        font-size: 14px;
-        font-weight: 700;
-        color: #fff;
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #3a260f;
         white-space: nowrap;
         cursor: pointer;
       }
       .brand-dot {
-        width: 8px;
-        height: 8px;
+        width: 9px;
+        height: 9px;
         border-radius: 50%;
-        background: #34d399;
-        box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+        background: #e5930b;
+        box-shadow: 0 0 8px rgba(229, 147, 11, 0.55);
       }
       .tabs {
         display: flex;
         align-items: center;
         gap: 6px;
         overflow-x: auto;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(255, 253, 248, 0.85);
+        border: 1px solid #e5d4b3;
       }
       .tab-btn {
         appearance: none;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: rgba(255, 255, 255, 0.05);
-        color: #d1d5db;
+        border: none;
+        background: transparent;
+        color: #5b4428;
         font-size: 12px;
-        font-weight: 600;
-        padding: 6px 13px;
+        font-weight: 700;
+        padding: 6px 14px;
         border-radius: 999px;
         cursor: pointer;
         white-space: nowrap;
-        transition: all 140ms ease;
+        transition: all 0.16s ease;
       }
       .tab-btn:hover {
-        background: rgba(255, 255, 255, 0.12);
-        color: #fff;
+        background: #f6ebd5;
+        color: #2b1d0d;
       }
       .tab-btn.active {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        border-color: rgba(52, 211, 153, 0.6);
+        background: #e5930b;
         color: #fff;
-        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        box-shadow: 0 2px 8px rgba(229, 147, 11, 0.35);
       }
       .actions {
         display: flex;
@@ -88,24 +93,37 @@
       }
       .action-btn {
         appearance: none;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: rgba(255, 255, 255, 0.06);
-        color: #e5e7eb;
+        border: 1px solid #e2c995;
+        background: #fffdf8;
+        color: #6d4c1c;
         font-size: 12px;
-        font-weight: 500;
-        padding: 5px 10px;
-        border-radius: 8px;
+        font-weight: 700;
+        padding: 5px 11px;
+        border-radius: 9px;
         cursor: pointer;
         text-decoration: none;
         white-space: nowrap;
-        transition: background 140ms ease;
+        transition: all 0.15s ease;
       }
       .action-btn:hover {
-        background: rgba(255, 255, 255, 0.14);
+        background: #ffefc7;
+        color: #3a260f;
+      }
+      .action-btn.share {
+        background: #ecfdf5;
+        border-color: #86efac;
+        color: #15803d;
+      }
+      .action-btn.share:hover {
+        background: #dcfce7;
       }
       .action-btn.danger {
-        color: #fca5a5;
-        border-color: rgba(248, 113, 113, 0.25);
+        color: #be123c;
+        border-color: #fecdd3;
+        background: #fff1f2;
+      }
+      .action-btn.danger:hover {
+        background: #ffe4e6;
       }
 
       /* Main Workspace Area */
@@ -114,6 +132,7 @@
         min-height: 0;
         position: relative;
         width: 100%;
+        background: radial-gradient(circle at 30% 20%, #fffaf0 0%, #efe3cb 100%);
       }
       .studio-frame {
         position: absolute;
@@ -122,7 +141,7 @@
         height: 100%;
         border: 0;
         display: none;
-        background: #12141c;
+        background: #fffaf0;
       }
       .studio-frame.active {
         display: block;
@@ -136,8 +155,8 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 24px;
-        gap: 24px;
+        padding: 28px;
+        gap: 26px;
         overflow-y: auto;
       }
       .picker-view.hidden {
@@ -150,73 +169,75 @@
         gap: 6px;
       }
       .picker-head h1 {
-        font-size: 22px;
-        font-weight: 700;
-        color: #fff;
+        font-size: 24px;
+        font-weight: 800;
+        color: #3a260f;
+        letter-spacing: -0.01em;
       }
       .picker-head p {
         font-size: 13px;
-        color: #9ca3af;
+        color: #7e6340;
       }
       .card-grid {
         width: 100%;
-        max-width: 920px;
+        max-width: 940px;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
       }
       .tpl-card {
         text-align: left;
-        padding: 20px;
-        border-radius: 18px;
-        background: rgba(26, 30, 44, 0.88);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 22px;
+        border-radius: 20px;
+        background: #fffdf8;
+        border: 1.5px solid #e5d4b3;
+        box-shadow: 0 12px 30px rgba(72, 48, 16, 0.08);
         cursor: pointer;
         display: flex;
         flex-direction: column;
         gap: 10px;
-        transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+        transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
       }
       .tpl-card:hover {
         transform: translateY(-3px);
-        border-color: rgba(52, 211, 153, 0.65);
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+        border-color: #e5930b;
+        box-shadow: 0 18px 40px rgba(72, 48, 16, 0.14);
       }
       .tpl-badge {
         display: inline-block;
         align-self: flex-start;
         font-size: 11px;
-        font-weight: 600;
-        padding: 3px 9px;
+        font-weight: 800;
+        padding: 3px 10px;
         border-radius: 999px;
-        background: rgba(52, 211, 153, 0.16);
-        color: #6ee7b7;
-        border: 1px solid rgba(52, 211, 153, 0.3);
+        background: #fff8e8;
+        color: #8a5607;
+        border: 1px solid #e2c995;
       }
       .tpl-name {
-        font-size: 16px;
-        font-weight: 700;
-        color: #fff;
+        font-size: 17px;
+        font-weight: 800;
+        color: #3a260f;
       }
       .tpl-desc {
-        font-size: 12px;
-        color: #9ca3af;
-        line-height: 1.5;
+        font-size: 12.5px;
+        color: #7e6340;
+        line-height: 1.55;
       }
       .tpl-enter {
         margin-top: auto;
-        padding-top: 8px;
-        font-size: 12px;
-        font-weight: 600;
-        color: #34d399;
+        padding-top: 10px;
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #d98200;
       }
 
-      /* Password Gate Overlay */
+      /* Password Gate Overlay (Template 2 warm cream-gold style) */
       .auth-gate {
         position: fixed;
         inset: 0;
         z-index: 9999;
-        background: radial-gradient(circle at 50% 25%, #23283a 0%, #0f1118 100%);
+        background: radial-gradient(circle at 30% 20%, #fffaf0 0%, #efe3cb 100%);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -227,12 +248,12 @@
       }
       .auth-card {
         width: 100%;
-        max-width: 360px;
-        padding: 28px 24px 24px;
-        border-radius: 20px;
-        background: rgba(24, 28, 40, 0.94);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+        max-width: 390px;
+        padding: 30px 28px 26px;
+        border-radius: 24px;
+        background: #fffdf8;
+        border: 1px solid #e5d4b3;
+        box-shadow: 0 22px 54px rgba(72, 48, 16, 0.14);
         display: flex;
         flex-direction: column;
         gap: 14px;
@@ -242,57 +263,66 @@
         display: inline-flex;
         align-self: center;
         align-items: center;
-        gap: 6px;
-        padding: 4px 11px;
-        border-radius: 999px;
-        font-size: 11px;
-        font-weight: 600;
-        color: #6ee7b7;
-        background: rgba(52, 211, 153, 0.14);
-        border: 1px solid rgba(52, 211, 153, 0.3);
+        justify-content: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        font-size: 24px;
+        background: linear-gradient(135deg, #fff4d2 0%, #f9dc94 100%);
+        border: 1px solid #e6c57a;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
       }
       .auth-title {
-        font-size: 18px;
-        font-weight: 700;
-        color: #fff;
+        font-size: 19px;
+        font-weight: 800;
+        color: #3a260f;
       }
       .auth-sub {
-        font-size: 12px;
-        color: #9ca3af;
+        font-size: 12.5px;
+        color: #7e6340;
         line-height: 1.5;
       }
       .auth-form {
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        margin-top: 4px;
+        gap: 12px;
+        margin-top: 2px;
       }
       .auth-input {
         width: 100%;
-        padding: 11px 14px;
-        border-radius: 11px;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        background: rgba(255, 255, 255, 0.06);
-        color: #fff;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1.5px solid #ddc89f;
+        background: #fff;
+        color: #2d241b;
         font-size: 14px;
         outline: none;
         text-align: center;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.03em;
       }
       .auth-input:focus {
-        border-color: #34d399;
+        border-color: #e5930b;
+        box-shadow: 0 0 0 3px rgba(229, 147, 11, 0.16);
       }
       .auth-btn {
         width: 100%;
-        padding: 11px 14px;
+        padding: 12px 14px;
         border: none;
-        border-radius: 11px;
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border-radius: 14px;
+        background: linear-gradient(180deg, #5cd62a 0%, #27a811 100%);
         color: #fff;
-        font-size: 14px;
-        font-weight: 700;
+        font-size: 15px;
+        font-weight: 800;
         cursor: pointer;
-        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+        box-shadow: 0 4px 0 #166b06, 0 8px 18px rgba(39, 168, 17, 0.25);
+        transition: transform 0.1s ease, filter 0.15s ease;
+      }
+      .auth-btn:hover {
+        filter: brightness(1.04);
+      }
+      .auth-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #166b06, 0 4px 10px rgba(39, 168, 17, 0.22);
       }
       .auth-btn:disabled {
         opacity: 0.6;
@@ -301,7 +331,8 @@
       .auth-error {
         min-height: 16px;
         font-size: 12px;
-        color: #fca5a5;
+        font-weight: 600;
+        color: #be123c;
       }
       .auth-tabs {
         display: grid;
@@ -309,31 +340,33 @@
         gap: 6px;
         padding: 4px;
         border-radius: 12px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: #fff8e8;
+        border: 1px solid #e5d4b3;
       }
       .auth-tab {
         appearance: none;
         border: none;
         background: transparent;
-        color: #9ca3af;
+        color: #7e6340;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 700;
         padding: 7px 8px;
         border-radius: 9px;
         cursor: pointer;
-        transition: all 140ms ease;
+        transition: all 0.15s ease;
       }
       .auth-tab.active {
-        background: rgba(52, 211, 153, 0.2);
-        color: #6ee7b7;
+        background: #e5930b;
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(229, 147, 11, 0.3);
       }
       .user-pill {
         font-size: 11px;
-        color: #a7f3d0;
-        background: rgba(52, 211, 153, 0.12);
-        border: 1px solid rgba(52, 211, 153, 0.25);
-        padding: 4px 9px;
+        font-weight: 700;
+        color: #8a5607;
+        background: #fff8e8;
+        border: 1px solid #e2c995;
+        padding: 4px 10px;
         border-radius: 999px;
         white-space: nowrap;
       }
@@ -343,7 +376,7 @@
     <!-- Unified AES-256-GCM Access Gate -->
     <div id="auth-gate" class="auth-gate">
       <div class="auth-card">
-        <span class="auth-badge">🔒 内部访问验证</span>
+        <span class="auth-badge" aria-hidden="true">🔒</span>
         <div class="auth-title">Jewel Bloom 试玩模版中心</div>
         <div id="auth-sub" class="auth-sub">使用 @castbox.fm 公司邮箱免密登录，或输入访问密码进入</div>
         <div class="auth-tabs" role="tablist">
@@ -381,7 +414,7 @@
       <nav id="tabs" class="tabs" aria-label="试玩模版切换"></nav>
       <div class="actions">
         <span id="user-pill" class="user-pill" style="display:none"></span>
-        <button id="share-link-btn" class="action-btn" type="button" style="border-color:rgba(52,211,153,0.4);color:#6ee7b7;">复制免密分享链接</button>
+        <button id="share-link-btn" class="action-btn share" type="button">复制免密分享链接</button>
         <button id="reload-tab-btn" class="action-btn" type="button" style="display:none">刷新当前模版</button>
         <a id="open-ext-btn" class="action-btn" href="#" target="_blank" rel="noopener" style="display:none">新窗口打开</a>
         <button id="lock-btn" class="action-btn danger" type="button">锁定</button>
