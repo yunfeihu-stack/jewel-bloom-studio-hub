@@ -303,25 +303,70 @@
         font-size: 12px;
         color: #fca5a5;
       }
+      .auth-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 4px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .auth-tab {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: #9ca3af;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 8px;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: all 140ms ease;
+      }
+      .auth-tab.active {
+        background: rgba(52, 211, 153, 0.2);
+        color: #6ee7b7;
+      }
+      .user-pill {
+        font-size: 11px;
+        color: #a7f3d0;
+        background: rgba(52, 211, 153, 0.12);
+        border: 1px solid rgba(52, 211, 153, 0.25);
+        padding: 4px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
     </style>
   </head>
   <body>
     <!-- Unified AES-256-GCM Access Gate -->
     <div id="auth-gate" class="auth-gate">
       <div class="auth-card">
-        <span class="auth-badge">🔒 AES-256 加密保护</span>
+        <span class="auth-badge">🔒 内部访问验证</span>
         <div class="auth-title">Jewel Bloom 试玩模版中心</div>
-        <div class="auth-sub">输入统一访问密码，解锁并切换全部 3 个试玩工作台</div>
+        <div id="auth-sub" class="auth-sub">使用 @castbox.fm 公司邮箱免密登录，或输入访问密码进入</div>
+        <div class="auth-tabs" role="tablist">
+          <button id="mode-email-btn" class="auth-tab active" type="button" role="tab" aria-selected="true">公司邮箱免密</button>
+          <button id="mode-pw-btn" class="auth-tab" type="button" role="tab" aria-selected="false">访问密码登录</button>
+        </div>
         <form id="auth-form" class="auth-form">
+          <input
+            id="auth-email"
+            class="auth-input"
+            type="email"
+            placeholder="name@castbox.fm"
+            autocomplete="email"
+          />
           <input
             id="auth-password"
             class="auth-input"
             type="password"
             placeholder="请输入访问密码"
             autocomplete="current-password"
-            required
+            style="display:none"
           />
-          <button id="auth-submit" class="auth-btn" type="submit">解锁进入</button>
+          <button id="auth-submit" class="auth-btn" type="submit">免密进入</button>
         </form>
         <div id="auth-error" class="auth-error"></div>
       </div>
@@ -335,6 +380,7 @@
       </div>
       <nav id="tabs" class="tabs" aria-label="试玩模版切换"></nav>
       <div class="actions">
+        <span id="user-pill" class="user-pill" style="display:none"></span>
         <button id="reload-tab-btn" class="action-btn" type="button" style="display:none">刷新当前模版</button>
         <a id="open-ext-btn" class="action-btn" href="#" target="_blank" rel="noopener" style="display:none">新窗口打开</a>
         <button id="lock-btn" class="action-btn danger" type="button">锁定</button>
@@ -354,11 +400,19 @@
 
     <script>
       const SESSION_KEY = 'jb_studio_unlock_pw';
+      const SESSION_EMAIL_KEY = 'jb_studio_unlock_email';
+      const ALLOWED_EMAIL_RE = /^[^\s@]+@castbox\.fm$/i;
+      const DOMAIN_SECRET = '@castbox.fm::jb-hub-v1';
+
       const authGate = document.getElementById('auth-gate');
       const authForm = document.getElementById('auth-form');
+      const authEmailInput = document.getElementById('auth-email');
       const authPasswordInput = document.getElementById('auth-password');
       const authSubmitBtn = document.getElementById('auth-submit');
       const authErrorEl = document.getElementById('auth-error');
+      const modeEmailBtn = document.getElementById('mode-email-btn');
+      const modePwBtn = document.getElementById('mode-pw-btn');
+      const userPillEl = document.getElementById('user-pill');
       const homeBtn = document.getElementById('home-btn');
       const tabsEl = document.getElementById('tabs');
       const workspaceEl = document.getElementById('workspace');
@@ -368,28 +422,52 @@
       const openExtBtn = document.getElementById('open-ext-btn');
       const lockBtn = document.getElementById('lock-btn');
 
-      let encryptedBuf = null;
+      let hubEnvelopes = null;
       let templates = [];
       let activeId = null;
       let unlockedPassword = '';
+      let authMode = 'email'; // 'email' | 'password'
       const frames = new Map();
 
-      async function getEncryptedBuf() {
-        if (encryptedBuf) return encryptedBuf;
-        const res = await fetch('./hub.enc?t=' + Date.now());
-        if (!res.ok) throw new Error('无法加载加密配置');
-        encryptedBuf = await res.arrayBuffer();
-        return encryptedBuf;
+      function setAuthMode(mode) {
+        authMode = mode;
+        const isEmail = mode === 'email';
+        modeEmailBtn.classList.toggle('active', isEmail);
+        modePwBtn.classList.toggle('active', !isEmail);
+        modeEmailBtn.setAttribute('aria-selected', String(isEmail));
+        modePwBtn.setAttribute('aria-selected', String(!isEmail));
+        authEmailInput.style.display = isEmail ? 'block' : 'none';
+        authPasswordInput.style.display = isEmail ? 'none' : 'block';
+        authSubmitBtn.textContent = isEmail ? '免密进入' : '解锁进入';
+        authErrorEl.textContent = '';
+        (isEmail ? authEmailInput : authPasswordInput).focus();
+      }
+      modeEmailBtn.addEventListener('click', () => setAuthMode('email'));
+      modePwBtn.addEventListener('click', () => setAuthMode('password'));
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
       }
 
-      async function decryptHubConfig(password) {
-        const raw = new Uint8Array(await getEncryptedBuf());
+      async function getHubEnvelopes() {
+        if (hubEnvelopes) return hubEnvelopes;
+        const res = await fetch('./hub.enc?t=' + Date.now());
+        if (!res.ok) throw new Error('无法加载加密配置');
+        hubEnvelopes = await res.json();
+        return hubEnvelopes;
+      }
+
+      async function decryptEnvelope(b64, secret) {
+        const raw = b64ToBytes(b64);
         const salt = raw.slice(0, 16);
         const iv = raw.slice(16, 28);
         const ctAndTag = raw.slice(28);
         const baseKey = await crypto.subtle.importKey(
           'raw',
-          new TextEncoder().encode(password),
+          new TextEncoder().encode(secret),
           'PBKDF2',
           false,
           ['deriveKey']
@@ -481,33 +559,58 @@
         showHome();
       }
 
-      async function tryUnlock(password, silent = false) {
-        if (!password) return;
+      async function tryUnlock({ email = '', password = '' }, silent = false) {
+        const cleanEmail = email.trim().toLowerCase();
+        const isEmailLogin = Boolean(cleanEmail);
+        if (isEmailLogin && !ALLOWED_EMAIL_RE.test(cleanEmail)) {
+          if (!silent) authErrorEl.textContent = '仅支持 @castbox.fm 邮箱后缀免密登录';
+          return;
+        }
+        if (!isEmailLogin && !password) return;
+
         authSubmitBtn.disabled = true;
         authSubmitBtn.textContent = '验证中...';
         if (!silent) authErrorEl.textContent = '';
         try {
-          const cfg = await decryptHubConfig(password);
-          // Share unlock key on same origin + window property so child studios auto-unlock with zero second login
-          unlockedPassword = password;
-          window.__JB_HUB_PW__ = password;
-          sessionStorage.setItem(SESSION_KEY, password);
+          const env = await getHubEnvelopes();
+          const cfg = isEmailLogin
+            ? await decryptEnvelope(env.byDomain, DOMAIN_SECRET)
+            : await decryptEnvelope(env.byPassword, password);
+
+          const studioKey = cfg.studioKey || password;
+          unlockedPassword = studioKey;
+          window.__JB_HUB_PW__ = studioKey;
+          sessionStorage.setItem(SESSION_KEY, studioKey);
+          if (isEmailLogin) {
+            sessionStorage.setItem(SESSION_EMAIL_KEY, cleanEmail);
+            userPillEl.textContent = cleanEmail;
+            userPillEl.style.display = 'inline-block';
+          } else {
+            sessionStorage.removeItem(SESSION_EMAIL_KEY);
+            userPillEl.style.display = 'none';
+          }
+
           templates = cfg.templates || [];
           renderHubUi();
           authGate.classList.add('hidden');
           authPasswordInput.value = '';
         } catch {
           sessionStorage.removeItem(SESSION_KEY);
-          if (!silent) authErrorEl.textContent = '密码错误，请重新输入';
+          sessionStorage.removeItem(SESSION_EMAIL_KEY);
+          if (!silent) authErrorEl.textContent = isEmailLogin ? '验证失败，请重试' : '密码错误，请重新输入';
         } finally {
           authSubmitBtn.disabled = false;
-          authSubmitBtn.textContent = '解锁进入';
+          authSubmitBtn.textContent = authMode === 'email' ? '免密进入' : '解锁进入';
         }
       }
 
       authForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        void tryUnlock(authPasswordInput.value);
+        if (authMode === 'email') {
+          void tryUnlock({ email: authEmailInput.value });
+        } else {
+          void tryUnlock({ password: authPasswordInput.value });
+        }
       });
 
       homeBtn.addEventListener('click', showHome);
@@ -525,6 +628,8 @@
         unlockedPassword = '';
         delete window.__JB_HUB_PW__;
         sessionStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(SESSION_EMAIL_KEY);
+        userPillEl.style.display = 'none';
         frames.forEach((f) => f.remove());
         frames.clear();
         templates = [];
@@ -533,14 +638,17 @@
         cardGrid.innerHTML = '';
         authErrorEl.textContent = '';
         authGate.classList.remove('hidden');
-        authPasswordInput.focus();
+        (authMode === 'email' ? authEmailInput : authPasswordInput).focus();
       });
 
+      const savedEmail = sessionStorage.getItem(SESSION_EMAIL_KEY);
       const savedPw = sessionStorage.getItem(SESSION_KEY);
-      if (savedPw) {
-        void tryUnlock(savedPw, true);
+      if (savedEmail) {
+        void tryUnlock({ email: savedEmail }, true);
+      } else if (savedPw) {
+        void tryUnlock({ password: savedPw }, true);
       } else {
-        authPasswordInput.focus();
+        authEmailInput.focus();
       }
     </script>
   </body>
