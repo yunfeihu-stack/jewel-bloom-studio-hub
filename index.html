@@ -371,6 +371,7 @@
       let encryptedBuf = null;
       let templates = [];
       let activeId = null;
+      let unlockedPassword = '';
       const frames = new Map();
 
       async function getEncryptedBuf() {
@@ -434,6 +435,18 @@
           iframe.src = tpl.url;
           iframe.title = tpl.name;
           iframe.allow = 'autoplay; clipboard-write';
+          iframe.addEventListener('load', () => {
+            if (unlockedPassword && iframe.contentWindow) {
+              try {
+                iframe.contentWindow.postMessage(
+                  { type: 'JB_HUB_UNLOCK', password: unlockedPassword },
+                  location.origin
+                );
+              } catch {
+                // Ignore cross-origin postMessage errors
+              }
+            }
+          });
           workspaceEl.appendChild(iframe);
           frames.set(id, iframe);
         }
@@ -475,7 +488,9 @@
         if (!silent) authErrorEl.textContent = '';
         try {
           const cfg = await decryptHubConfig(password);
-          // Share unlock key on same origin so paint-bubble-studio auto-unlocks with zero second login
+          // Share unlock key on same origin + window property so child studios auto-unlock with zero second login
+          unlockedPassword = password;
+          window.__JB_HUB_PW__ = password;
           sessionStorage.setItem(SESSION_KEY, password);
           templates = cfg.templates || [];
           renderHubUi();
@@ -507,6 +522,8 @@
       });
 
       lockBtn.addEventListener('click', () => {
+        unlockedPassword = '';
+        delete window.__JB_HUB_PW__;
         sessionStorage.removeItem(SESSION_KEY);
         frames.forEach((f) => f.remove());
         frames.clear();
