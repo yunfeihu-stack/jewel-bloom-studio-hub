@@ -381,6 +381,7 @@
       <nav id="tabs" class="tabs" aria-label="试玩模版切换"></nav>
       <div class="actions">
         <span id="user-pill" class="user-pill" style="display:none"></span>
+        <button id="share-link-btn" class="action-btn" type="button" style="border-color:rgba(52,211,153,0.4);color:#6ee7b7;">复制免密分享链接</button>
         <button id="reload-tab-btn" class="action-btn" type="button" style="display:none">刷新当前模版</button>
         <a id="open-ext-btn" class="action-btn" href="#" target="_blank" rel="noopener" style="display:none">新窗口打开</a>
         <button id="lock-btn" class="action-btn danger" type="button">锁定</button>
@@ -413,6 +414,7 @@
       const modeEmailBtn = document.getElementById('mode-email-btn');
       const modePwBtn = document.getElementById('mode-pw-btn');
       const userPillEl = document.getElementById('user-pill');
+      const shareLinkBtn = document.getElementById('share-link-btn');
       const homeBtn = document.getElementById('home-btn');
       const tabsEl = document.getElementById('tabs');
       const workspaceEl = document.getElementById('workspace');
@@ -615,6 +617,26 @@
 
       homeBtn.addEventListener('click', showHome);
 
+      shareLinkBtn.addEventListener('click', async () => {
+        if (!unlockedPassword) return;
+        const token = btoa(unescape(encodeURIComponent(unlockedPassword)))
+          .replace(/\+/g, '-')
+          .replace(/\//g, '_')
+          .replace(/=+$/, '');
+        const shareUrl = `${location.origin}${location.pathname}#k=${token}`;
+        const prevText = shareLinkBtn.textContent;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          shareLinkBtn.textContent = '已复制免密链接 ✓';
+        } catch {
+          window.prompt('复制下方免密分享链接发给同事：', shareUrl);
+          shareLinkBtn.textContent = '链接已生成 ✓';
+        }
+        setTimeout(() => {
+          shareLinkBtn.textContent = prevText;
+        }, 2200);
+      });
+
       reloadTabBtn.addEventListener('click', () => {
         if (!activeId || !frames.has(activeId)) return;
         const tpl = templates.find((t) => t.id === activeId);
@@ -641,11 +663,35 @@
         (authMode === 'email' ? authEmailInput : authPasswordInput).focus();
       });
 
+      function readHashSharePassword() {
+        try {
+          const hash = (location.hash || '').replace(/^#/, '');
+          if (!hash) return '';
+          const params = new URLSearchParams(hash);
+          const token = params.get('k');
+          if (!token) return '';
+          const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+          const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+          const decoded = decodeURIComponent(escape(atob(padded)));
+          // Clean token out of address bar immediately after reading
+          history.replaceState(null, '', location.pathname + location.search);
+          return decoded;
+        } catch {
+          return '';
+        }
+      }
+
+      const hashPw = readHashSharePassword();
       const savedEmail = sessionStorage.getItem(SESSION_EMAIL_KEY);
       const savedPw = sessionStorage.getItem(SESSION_KEY);
-      if (savedEmail) {
+      if (hashPw) {
+        authGate.classList.add('hidden');
+        void tryUnlock({ password: hashPw }, true);
+      } else if (savedEmail) {
+        authGate.classList.add('hidden');
         void tryUnlock({ email: savedEmail }, true);
       } else if (savedPw) {
+        authGate.classList.add('hidden');
         void tryUnlock({ password: savedPw }, true);
       } else {
         authEmailInput.focus();
