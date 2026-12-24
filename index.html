@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jewel Bloom — 试玩模版统一工作台</title>
+    <link rel="icon" href="data:," />
     <style>
       * {
         box-sizing: border-box;
@@ -370,6 +371,16 @@
         border-radius: 999px;
         white-space: nowrap;
       }
+      @media (max-width: 1150px) {
+        .topbar { height: auto; min-height: 52px; flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+        .tabs { order: 3; flex: 0 0 100%; min-width: 0; }
+      }
+      @media (max-width: 600px) {
+        .brand { font-size: 13px; }
+        .actions { flex-wrap: wrap; width: 100%; }
+        .picker-view { justify-content: flex-start; padding: 24px 16px; }
+        .picker-head h1 { font-size: 21px; }
+      }
     </style>
   </head>
   <body>
@@ -432,6 +443,7 @@
       </section>
     </main>
 
+    <script src="./additional-templates.js?v=20261224"></script>
     <script>
       const SESSION_KEY = 'jb_studio_unlock_pw';
       const SESSION_EMAIL_KEY = 'jb_studio_unlock_email';
@@ -472,6 +484,10 @@
       let unlockedPassword = '';
       let authMode = 'email'; // 'email' | 'password'
       const frames = new Map();
+
+      function notifyTemplateVisibility(frame, visible) {
+        frame.contentWindow?.postMessage({ type: 'JB_HUB_VISIBILITY', visible }, location.origin);
+      }
 
       function setAuthMode(mode) {
         authMode = mode;
@@ -532,7 +548,10 @@
         pickerView.classList.remove('hidden');
         reloadTabBtn.style.display = 'none';
         openExtBtn.style.display = 'none';
-        frames.forEach((f) => f.classList.remove('active'));
+        frames.forEach((f) => {
+          f.classList.remove('active');
+          notifyTemplateVisibility(f, false);
+        });
         tabsEl.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
       }
 
@@ -549,7 +568,10 @@
           b.classList.toggle('active', b.dataset.id === id);
         });
 
-        frames.forEach((f, fid) => f.classList.toggle('active', fid === id));
+        frames.forEach((f, fid) => {
+          f.classList.toggle('active', fid === id);
+          notifyTemplateVisibility(f, fid === id);
+        });
 
         if (!frames.has(id)) {
           const iframe = document.createElement('iframe');
@@ -558,6 +580,7 @@
           iframe.title = tpl.name;
           iframe.allow = 'autoplay; clipboard-write';
           iframe.addEventListener('load', () => {
+            notifyTemplateVisibility(iframe, activeId === id);
             if (unlockedPassword && iframe.contentWindow) {
               try {
                 iframe.contentWindow.postMessage(
@@ -642,7 +665,12 @@
             userPillEl.style.display = 'none';
           }
 
-          templates = cfg.templates || [];
+          templates = [...(cfg.templates || [])];
+          for (const tpl of window.JB_HUB_EXTRA_TEMPLATES || []) {
+            if (!templates.some((existing) => existing.id === tpl.id)) {
+              templates.push({ ...tpl, badge: `模板 ${templates.length + 1}` });
+            }
+          }
           renderHubUi();
           authGate.classList.add('hidden');
           authPasswordInput.value = '';

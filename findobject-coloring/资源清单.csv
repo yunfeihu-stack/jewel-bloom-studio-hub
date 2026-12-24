@@ -1,0 +1,36 @@
+﻿素材 ID,用途,参考文件
+asset_00,竖屏背景,assets/asset_00.jpg
+asset_01,横屏背景,assets/asset_01.jpg
+asset_02,引导手指（场景 / 拼豆 / 结束页共用）,assets/asset_02.png
+asset_03,顶部标题横幅,assets/asset_03.png
+asset_04,物品 1 · 收集栏剪影,assets/asset_04.png
+asset_05,物品 1 · 收集成品图标,assets/asset_05.png
+asset_06,物品 2 · 收集栏剪影,assets/asset_06.png
+asset_07,物品 2 · 收集成品图标,assets/asset_07.png
+asset_08,物品 3 · 收集栏剪影,assets/asset_08.png
+asset_09,物品 3 · 收集成品图标,assets/asset_09.png
+asset_10,应用图标,assets/asset_10.png
+asset_11,CTA 按钮底图,assets/asset_11.png
+asset_12,双指缩放引导图,assets/asset_12.png
+asset_13,结束页 Logo,assets/asset_13.png
+asset_14,结束页 · 已完成场景,assets/asset_14.jpg
+asset_15,结束页 · 场景 2,assets/asset_15.jpg
+asset_16,结束页 · 场景 3,assets/asset_16.jpg
+asset_17,结束页 · 场景 4,assets/asset_17.jpg
+asset_18,结束页 · 场景 5,assets/asset_18.jpg
+asset_19,结束页 · 场景 6,assets/asset_19.jpg
+asset_20,背景音乐（循环）,assets/asset_20.mp3
+asset_21,点击 / 选豆,assets/asset_21.mp3
+asset_22,珠子落位,assets/asset_22.mp3
+asset_23,找到物品,assets/asset_23.mp3
+asset_24,点击错误,assets/asset_24.mp3
+asset_25,单色完成,assets/asset_25.mp3
+asset_26,物品关卡完成,assets/asset_26.mp3
+asset_27,物品落入收集栏,assets/asset_27.mp3
+asset_28,物品 1 · 场景灰色图,assets/asset_28.png
+asset_29,物品 1 · 场景彩色图,assets/asset_29.png
+asset_30,物品 2 · 场景灰色图,assets/asset_30.png
+asset_31,物品 2 · 场景彩色图,assets/asset_31.png
+asset_32,物品 2 · 拼豆成品图,assets/asset_32.png
+asset_33,物品 3 · 场景灰色图,assets/asset_33.png
+asset_34,物品 3 · 场景彩色图,assets/asset_34.png

@@ -1,0 +1,4886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="ad.size" content="width=1080,height=1918" />
+  <title>Jewel Bloom — Bring Back the Colors!</title>
+  <script src="mraid.js"></script>
+  <style>
+/* Jewel Bloom Christmas Reverse Hidden-Object Playable Ad — V2 Polished 9:16 Portrait */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #140a08;
+  font-family: "Georgia", "Palatino Linotype", "Times New Roman", serif;
+  touch-action: none;
+}
+
+#viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #2a1410 0%, #100706 100%);
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a0d0a;
+  container-type: size;
+}
+
+#landscape-bg {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* LAYER 1 & 2: FULL-BLEED COVER-FITTED CHRISTMAS SCENE (ZERO TOP/BOTTOM BLACK BARS ON TALL PHONES!) */
+#scene-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.42s ease;
+  will-change: filter;
+}
+
+#scene-wrapper.dimmed {
+  filter: blur(7px) brightness(0.54);
+}
+
+/* Cover-scaled 1080:1918 inner container keeps scene-bg, ambient-canvas, objects & scene-hand 100% pixel-locked in portrait! */
+#scene-inner {
+  position: relative;
+  width: max(100%, calc(100dvh * 1080 / 1918));
+  height: max(100%, calc(100vw * 1918 / 1080));
+  aspect-ratio: 1080 / 1918;
+  flex-shrink: 0;
+}
+
+#scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+#ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#objects-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+
+.scene-obj {
+  position: absolute;
+  cursor: pointer;
+  transform-origin: center center;
+  /* Zero shadow — pure crisp Vintage sprite blended directly onto scene */
+  filter: none;
+  transition: opacity 0.1s ease;
+  will-change: transform, filter, opacity;
+}
+
+.scene-obj img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.scene-obj.found-pop {
+  animation: objFoundPop 0.2s cubic-bezier(0.22, 1.5, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes objFoundPop {
+  0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255, 232, 130, 0)); }
+  58% { transform: scale(1.2); filter: drop-shadow(0 0 22px rgba(255, 238, 150, 0.98)); }
+  100% { transform: scale(1.08); filter: drop-shadow(0 0 14px rgba(255, 234, 138, 0.8)); }
+}
+
+.scene-obj.hidden-in-flight {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scene-obj.restored {
+  cursor: default;
+  pointer-events: none;
+}
+
+.scene-obj.guided {
+  animation: objBreathGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes objBreathGlow {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 224, 120, 0.32)); }
+  50% { filter: drop-shadow(0 0 16px rgba(255, 232, 130, 0.92)); }
+}
+
+.scene-obj.land-pop {
+  animation: landBounce 0.48s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes landBounce {
+  0% { transform: scale(1.16); filter: drop-shadow(0 0 16px rgba(255, 234, 138, 0.88)); }
+  55% { transform: scale(0.95); }
+  100% { transform: scale(1); filter: none; }
+}
+
+/* Official Barehands Tutorial Pointer Finger (rotated 90deg CW -> fingertip at top-left 8%, 8%) */
+#scene-hand {
+  position: absolute;
+  width: 15.5cqw;
+  height: 15.5cqw;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 25;
+  transform: translate(-8%, -8%);
+  transition: opacity 0.22s ease;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45));
+}
+
+#scene-hand img, #puzzle-hand img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: rotate(90deg);
+}
+
+#scene-hand.show {
+  opacity: 1;
+  animation: sceneTapBob 1.05s ease-in-out infinite;
+}
+
+#scene-hand::before, #puzzle-hand::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  top: 8%;
+  width: 6.5cqw;
+  height: 6.5cqw;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 240, 175, 0.92);
+  box-shadow: 0 0 10px rgba(255, 224, 110, 0.85);
+  transform: translate(-50%, -50%) scale(0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#scene-hand.show::before, #puzzle-hand.active::before {
+  animation: tapRingPulse 1.05s ease-out infinite;
+}
+
+@keyframes tapRingPulse {
+  0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0; }
+  35% { opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
+}
+
+@keyframes sceneTapBob {
+  0%, 100% { transform: translate(-8%, -8%) scale(1); }
+  50% { transform: translate(-11%, -11%) scale(0.9); }
+}
+
+.soft-ripple {
+  position: absolute;
+  width: 9.5cqw;
+  height: 9.5cqw;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 240, 200, 0.65);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.3);
+  animation: softRippleOut 0.42s ease-out forwards;
+  z-index: 22;
+}
+
+@keyframes softRippleOut {
+  to { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
+}
+
+/* LAYER 3: TOP FLOATING BANNER (INDEPENDENT LAYER WITH NOTCH / DYNAMIC ISLAND SAFE AREA) */
+#ui-top {
+  position: absolute;
+  top: max(calc(env(safe-area-inset-top, 0px) + 1.4cqw), 2.2cqw);
+  left: 3.5%;
+  width: 93%;
+  z-index: 30;
+  pointer-events: none;
+  transition: opacity 0.38s ease, transform 0.38s ease;
+  filter: drop-shadow(0 8px 16px rgba(20, 6, 2, 0.65));
+}
+
+#ui-top.ui-hidden {
+  opacity: 0;
+  transform: translateY(-18px);
+}
+
+#ui-top img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Sound Toggle (Safe-area aware for iPhone Dynamic Island & Android punch-hole) */
+#mute-btn {
+  position: absolute;
+  top: max(calc(env(safe-area-inset-top, 0px) + 1.8cqw), 3cqw);
+  right: max(calc(env(safe-area-inset-right, 0px) + 2.4cqw), 2.4cqw);
+  z-index: 65;
+  width: 8.2cqw;
+  height: 8.2cqw;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 232, 180, 0.55);
+  background: rgba(88, 18, 18, 0.72);
+  color: #fceec7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  font-size: 3.8cqw;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* LAYER 3B: UNIFIED DEEP-RED COLLECTION BAR + PERSISTENT CTA BANNER (FLUSH LEFT-TO-RIGHT) */
+#ui-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 47;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #981317 0%, #7c0d11 65%, #65090d 100%);
+  border-top: 2px solid #b52a2e;
+  border-top-left-radius: 3.2cqw;
+  border-top-right-radius: 3.2cqw;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.52);
+  transition: opacity 0.34s ease, transform 0.34s ease, background 0.34s ease, border-radius 0.34s ease;
+}
+
+#ui-bottom.ui-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+}
+
+/* During puzzle: collapse collection bar while keeping Play Now CTA always clickable! */
+#ui-bottom.puzzle-compact {
+  background: linear-gradient(180deg, rgba(124, 13, 17, 0.88) 0%, rgba(86, 8, 11, 0.94) 100%);
+  border-top: 1.5px solid rgba(255, 224, 175, 0.25);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+#ui-bottom.puzzle-compact .collection-bar {
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#ui-bottom.puzzle-compact .bottom-cta-strip {
+  border-top: none;
+}
+
+/* Deep red collection strip — clean, NO extra bows/holly/gold flourishes, compact height */
+.collection-bar {
+  background: transparent;
+  padding: 1.7cqw 3.8cqw 1.6cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+  max-height: 28cqw;
+  transition: max-height 0.3s ease, opacity 0.26s ease, padding 0.3s ease;
+}
+
+.bottom-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.6cqw;
+}
+
+.bottom-title {
+  color: #fff6e8;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 4.5cqw;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.progress-pill {
+  background: #f5dfb0;
+  color: #5b1812;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 800;
+  font-size: 3.6cqw;
+  padding: 0.4cqw 3cqw;
+  border-radius: 999px;
+  box-shadow: inset 0 -1px 0 rgba(120, 60, 20, 0.25), 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.28s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+
+.progress-pill.bump {
+  transform: scale(1.24);
+}
+
+.progress-pill.is-complete {
+  background: linear-gradient(180deg, #7db942 0%, #4b8a1f 60%, #346812 100%);
+  color: #fffaf0;
+  text-shadow: 0 1px 3px rgba(18, 52, 6, 0.55);
+  box-shadow: 0 0 14px rgba(125, 185, 66, 0.72), 0 2px 6px rgba(0, 0, 0, 0.3);
+  animation: progressCompletePop 0.62s cubic-bezier(0.22, 1.45, 0.36, 1) both;
+}
+
+@keyframes progressCompletePop {
+  0% { transform: scale(0.88); }
+  45% { transform: scale(1.28); }
+  75% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* Smaller, cleaner collection boxes that leave generous scene space! */
+.slots-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.6cqw;
+  height: 12.2cqw;
+}
+
+.collect-slot {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  border-radius: 2.4cqw;
+  background: linear-gradient(180deg, #fae8b8 0%, #f1cf88 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.65), 0 2px 6px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45cqw;
+  overflow: visible;
+  transition: transform 0.32s cubic-bezier(0.22, 1.5, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.collect-slot .slot-sil {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collect-slot .slot-sil-img {
+  max-width: 82%;
+  max-height: 92%;
+  height: 92%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1px 1.5px rgba(255, 255, 255, 0.45));
+}
+
+.collect-slot .slot-q {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  font-family: "Arial Rounded MT Bold", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 5.2cqw;
+  line-height: 1;
+  color: #fffdf5;
+  text-shadow: 0 1.5px 3px rgba(20, 12, 8, 0.72);
+  pointer-events: none;
+}
+
+.collect-slot .slot-icon {
+  display: none;
+  max-width: 70%;
+  max-height: 84%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
+}
+
+.collect-slot .slot-check {
+  position: absolute;
+  top: -1.4cqw;
+  right: -1.2cqw;
+  width: 5.2cqw;
+  height: 5.2cqw;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #43d166 0%, #1ea341 100%);
+  border: 2px solid #fffdf5;
+  color: #fff;
+  font-size: 3cqw;
+  font-weight: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.36);
+}
+
+.collect-slot.collected .slot-sil { display: none; }
+.collect-slot.collected .slot-icon {
+  display: block;
+  animation: iconPopIn 0.42s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+.collect-slot.collected .slot-check {
+  display: flex;
+  animation: iconPopIn 0.48s cubic-bezier(0.22, 1.6, 0.36, 1);
+}
+.collect-slot.slot-flash {
+  animation: slotCollectBounce 0.6s cubic-bezier(0.22, 1.45, 0.36, 1);
+  box-shadow: 0 0 20px rgba(255, 224, 115, 0.95), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Expanding golden celebration ring when an object lands in its collection slot */
+.slot-sparkle-burst {
+  position: absolute;
+  inset: -1.4cqw;
+  border-radius: 3.2cqw;
+  border: 3px solid #ffd55a;
+  box-shadow: 0 0 14px rgba(255, 224, 115, 0.9);
+  pointer-events: none;
+  z-index: 6;
+  animation: slotBurstRing 0.62s ease-out forwards;
+}
+
+@keyframes slotBurstRing {
+  0% { transform: scale(0.86); opacity: 1; }
+  100% { transform: scale(1.36); opacity: 0; }
+}
+
+@keyframes iconPopIn {
+  0% { transform: scale(0.2); opacity: 0; }
+  70% { transform: scale(1.16); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slotCollectBounce {
+  0% { transform: scale(1); }
+  38% { transform: scale(1.1); }
+  70% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* Transparent Bottom CTA Strip adapted seamlessly onto the Deep Red Collection Bar (sv_03 style!) */
+.bottom-cta-strip {
+  background: transparent;
+  border-top: 1px solid rgba(255, 224, 175, 0.2);
+  padding: 1.5cqw 3.8cqw max(2cqw, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+
+.cta-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+}
+
+.cta-app-icon {
+  width: 11.2cqw;
+  height: 11.2cqw;
+  border-radius: 2.5cqw;
+  display: block;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42);
+}
+
+.cta-brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4cqw;
+}
+
+.cta-brand-name {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 900;
+  font-size: 4.9cqw;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  text-shadow: 0 2px 4px rgba(40, 4, 4, 0.72);
+}
+
+.cta-stars {
+  font-size: 3.6cqw;
+  color: #ffcf40;
+  letter-spacing: 0.25cqw;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgba(45, 8, 4, 0.7);
+}
+
+.cta-img-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cta-img-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.cta-img-btn span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 3px rgba(15, 72, 10, 0.72);
+  pointer-events: none;
+}
+
+#bottom-cta-btn {
+  width: 34cqw;
+  height: 10.6cqw;
+  animation: ctaBreathe 1.75s ease-in-out infinite;
+}
+
+#bottom-cta-btn span {
+  font-size: 4.4cqw;
+}
+
+@keyframes ctaBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.055); }
+}
+
+/* LAYER 4: FX & FLIGHT CANVAS (pixel-locked to #scene-inner on tall phones!) */
+#fx-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, calc(100dvh * 1080 / 1918));
+  height: max(100%, calc(100vw * 1918 / 1080));
+  aspect-ratio: 1080 / 1918;
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* LAYER 5: AUTHENTIC JEWEL BLOOM WOODEN EASEL PEGBOARD & 3-ROW WOODEN BEAD TRAY */
+#puzzle-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding:
+    max(calc(env(safe-area-inset-top, 0px) + 12.5cqw), 13.5cqw)
+    3cqw
+    max(calc(env(safe-area-inset-bottom, 0px) + 17.5cqw), 17.5cqw);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease;
+}
+
+#puzzle-layer.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.puzzle-header {
+  position: relative;
+  z-index: 5;
+  flex-shrink: 0;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 246, 224, 0.96) 0%, rgba(244, 221, 173, 0.96) 100%);
+  border: 2.5px solid #c98f32;
+  border-radius: 999px;
+  padding: 1.4cqw 5.2cqw;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+.puzzle-header-text {
+  font-family: "Georgia", serif;
+  font-weight: 700;
+  font-size: 4cqw;
+  color: #6a1e16;
+  letter-spacing: 0.015em;
+}
+
+/* Full-screen unclipped bead board canvas so zooming in (1.4x..2.4x) NEVER hits a rectangular clipping edge! */
+.puzzle-board-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: hidden;
+}
+
+#bead-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* Pinch-to-Zoom Tutorial Guide (official one-hand pinch-out gesture shown once after 2nd color step on Round 1) */
+#pinch-guide {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  z-index: 56;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2cqw;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+#pinch-guide.show {
+  opacity: 1;
+}
+
+.pinch-gesture-img {
+  width: 28cqw;
+  height: 28cqw;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.52));
+  animation: pinchGesturePulse 1.3s ease-in-out infinite;
+}
+
+@keyframes pinchGesturePulse {
+  0%, 100% { transform: scale(0.92) rotate(-3deg); }
+  50% { transform: scale(1.08) rotate(3deg); }
+}
+
+.pinch-label {
+  background: rgba(54, 24, 12, 0.86);
+  color: #fff6dc;
+  border: 1.5px solid #e5b864;
+  border-radius: 999px;
+  padding: 1.1cqw 3.8cqw;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 3.4cqw;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+  white-space: nowrap;
+}
+
+#bead-canvas.gentle-wobble {
+  animation: gentleWobble 0.28s ease;
+}
+
+@keyframes gentleWobble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Floating Praise ("Awesome!") & Completion ("Beautiful!") Badges */
+#praise-badge {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translate(-50%, -10px) scale(0.7);
+  opacity: 0;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 7.2cqw;
+  font-weight: 900;
+  color: #fff6dc;
+  -webkit-text-stroke: 1.5px #8f470c;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22, 1.5, 0.36, 1);
+  z-index: 48;
+}
+
+#praise-badge.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+#beautiful-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  font-family: "Georgia", serif;
+  font-size: 11.5cqw;
+  font-weight: 700;
+  font-style: italic;
+  color: #fff8dc;
+  text-shadow:
+    0 3px 0 #9d5812,
+    0 6px 18px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(255, 224, 110, 0.95);
+  transition: opacity 0.28s ease, transform 0.42s cubic-bezier(0.22, 1.5, 0.36, 1);
+  z-index: 50;
+}
+
+#beautiful-badge.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 3-Row Cream-Lattice Recessed Pegboard Bead Tray (100% mobile-safe — zero right overflow & zero selected bead clipping!) */
+.wood-tray-box {
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
+  width: 94%;
+  max-width: 100%;
+  overflow: visible;
+  background: #f3ece1;
+  border: 2.5px solid #e3d6c4;
+  border-radius: 3.4cqw;
+  padding: 2cqw 1.8cqw;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 253, 248, 0.92),
+    inset 0 -3px 6px rgba(155, 130, 102, 0.26),
+    0 12px 26px rgba(0, 0, 0, 0.52);
+}
+
+#wood-tray-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+  width: 100%;
+}
+
+.wood-tray-row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 1.1cqw;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Recessed square well + smooth circular concave dimple (overflow:visible prevents clipping selected beads!) */
+.wood-dimple {
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.9cqw;
+  background: #dfd0be;
+  box-shadow:
+    inset 1.5px 1.5px 2px rgba(105, 76, 48, 0.22),
+    inset -1px -1px 0 rgba(255, 252, 246, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8%;
+  position: relative;
+  overflow: visible;
+}
+
+.wood-dimple::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 62%, #d4bfa9 0%, #c4ac93 62%, #ab8f74 100%);
+  box-shadow:
+    inset 2.2px 2.4px 3.5px rgba(84, 54, 30, 0.45),
+    inset -1.5px -1.5px 2px rgba(255, 250, 242, 0.65);
+  pointer-events: none;
+}
+
+/* Faceted 8-cut Circular Jewel Bead sitting in wooden dimple (1:1 aspect ratio, zero squishing!) */
+.round-bead {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1.5px solid var(--lo);
+  padding: 0;
+  cursor: pointer;
+  background:
+    conic-gradient(
+      from -22.5deg,
+      var(--hi) 0deg 45deg,
+      var(--c) 45deg 135deg,
+      var(--lo) 135deg 225deg,
+      var(--c) 225deg 315deg,
+      var(--hi) 315deg 360deg
+    );
+  box-shadow:
+    0 2px 4px rgba(45, 24, 8, 0.48),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  position: relative;
+  z-index: 1;
+  transition: transform 0.16s cubic-bezier(0.22, 1.5, 0.36, 1), opacity 0.2s ease, box-shadow 0.16s ease;
+  touch-action: none;
+}
+
+.round-bead::after {
+  content: "";
+  position: absolute;
+  top: 24%;
+  left: 24%;
+  width: 52%;
+  height: 52%;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--hi) 0%, var(--c) 52%, var(--lo) 100%);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.round-bead.selected {
+  transform: scale(1.12) translateY(-1.5px);
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 10px rgba(255, 244, 180, 0.95),
+    0 4px 8px rgba(0, 0, 0, 0.45);
+  z-index: 6;
+}
+
+.round-bead.consumed {
+  opacity: 0;
+  transform: scale(0.35) translateY(-10px);
+  pointer-events: none;
+}
+
+#drag-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.ghost-round-bead {
+  width: 8.2cqw;
+  height: 8.2cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, var(--hi) 0%, var(--c) 56%, var(--lo) 100%);
+  box-shadow:
+    0 0 0 2.5px #ffffff,
+    0 8px 18px rgba(0, 0, 0, 0.48);
+}
+
+/* Official Puzzle Finger Pointer (keep transform anchored on base element so it NEVER jumps to top-left on fade-out!) */
+#puzzle-hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15cqw;
+  height: 15cqw;
+  pointer-events: none;
+  z-index: 58;
+  opacity: 0;
+  transform: translate(var(--tx, -200px), var(--ty, -200px)) translate(-8%, -8%);
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+  transition: opacity 0.2s ease;
+}
+
+#puzzle-hand.active {
+  opacity: 1;
+  animation: puzzleTapPulse 1.05s ease-in-out infinite;
+}
+
+@keyframes puzzleTapPulse {
+  0%, 100% { transform: translate(var(--tx), var(--ty)) translate(-8%, -8%) scale(1); }
+  50% { transform: translate(var(--tx), var(--ty)) translate(-11%, -11%) scale(0.88); }
+}
+
+/* LAYER 6: "Christmas Restored!" CELEBRATION BANNER */
+#celebration-banner {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  width: 86%;
+  padding: 4.5cqw 5cqw;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(255, 246, 220, 0.97) 0%, rgba(244, 218, 160, 0.97) 100%);
+  border: 3px solid #c98624;
+  border-radius: 4.5cqw;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 224, 110, 0.85);
+  z-index: 52;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1.45, 0.36, 1);
+}
+
+#celebration-banner.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#celebration-banner h2 {
+  font-family: "Georgia", serif;
+  font-size: 7.4cqw;
+  color: #7c1714;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+#celebration-banner p {
+  margin-top: 1.2cqw;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 3.7cqw;
+  font-weight: 600;
+  color: #7c491b;
+}
+
+/* LAYER 7: 4K HD VIDEO-MATCHED END CARD (sv_33.png 3x2 POLAROID GALLERY) */
+#endcard-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(circle at 50% 25%, rgba(62, 22, 16, 0.78) 0%, rgba(28, 8, 8, 0.9) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding:
+    max(calc(env(safe-area-inset-top, 0px) + 3.5cqw), 5.5cqw)
+    3.8cqw
+    max(calc(env(safe-area-inset-bottom, 0px) + 3.5cqw), 5.5cqw);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+#endcard-layer.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.endcard-hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.5cqw;
+}
+
+.jb-official-logo {
+  width: 64cqw;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 18px rgba(24, 6, 4, 0.55));
+}
+
+/* 3x2 Vertical Cream Polaroid Level Cards (matching uploaded End Card reference UI!) */
+.endcard-grid-6 {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.2cqw;
+}
+
+.scene-card {
+  position: relative;
+  border-radius: 4.2cqw;
+  background: linear-gradient(180deg, #fffdf5 0%, #f5ebd6 100%);
+  padding: 1.8cqw 1.8cqw 1.8cqw;
+  border: 2px solid #e6d5b8;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.85),
+    0 8px 20px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5cqw;
+  transition: transform 0.18s ease;
+}
+
+.scene-card:active { transform: scale(0.95); }
+
+.scene-card.completed-card {
+  border: 3.5px solid #59d622;
+  box-shadow:
+    0 0 18px rgba(89, 214, 34, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 8px 20px rgba(0, 0, 0, 0.48);
+}
+
+.card-art {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 2.8cqw;
+  overflow: hidden;
+  background: #24100d;
+}
+
+.card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+  padding: 0.2cqw 0.3cqw;
+}
+
+.pearl-dots {
+  flex: 1;
+  height: 2.4cqw;
+  background-image: radial-gradient(circle, #c8b698 42%, transparent 46%);
+  background-size: 1.4cqw 1.2cqw;
+  background-repeat: repeat;
+}
+
+.status-badge {
+  width: 6.8cqw;
+  height: 6.8cqw;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.6cqw;
+  font-weight: 900;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.badge-done {
+  background: linear-gradient(180deg, #54db32 0%, #24a116 100%);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.badge-lock {
+  background: linear-gradient(180deg, #b89872 0%, #8f6e49 100%);
+  color: #fff6e6;
+  font-size: 3cqw;
+  border: 2px solid #f0e2c6;
+}
+
+.cta-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8cqw;
+}
+
+#cta-btn {
+  width: 66cqw;
+  height: 16cqw;
+  filter: drop-shadow(0 8px 22px rgba(24, 145, 36, 0.58));
+  animation: ctaBreathe 1.65s ease-in-out infinite;
+}
+
+#cta-btn span {
+  font-size: 6.4cqw;
+  letter-spacing: 0.04em;
+}
+
+/* Auto-tapping CTA finger on End Card (proven AppLovin CTR booster!) */
+#cta-hand {
+  position: absolute;
+  right: -5cqw;
+  bottom: -6cqw;
+  width: 15cqw;
+  height: 15cqw;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 8;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+  transition: opacity 0.26s ease;
+}
+
+#cta-hand.is-visible {
+  opacity: 1;
+  animation: ctaHandTap 0.65s ease-in-out infinite;
+}
+
+@keyframes ctaHandTap {
+  0%, 100% { transform: rotate(90deg) translate(0, 0) scale(1); }
+  50% { transform: rotate(90deg) translate(-1.6cqw, 1.6cqw) scale(0.88); }
+}
+
+.replay-link {
+  background: none;
+  border: none;
+  color: rgba(255, 232, 185, 0.74);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 3.3cqw;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#store-toast {
+  position: absolute;
+  bottom: 4cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(24, 12, 10, 0.92);
+  color: #fceec7;
+  border: 1px solid #d4a652;
+  padding: 2cqw 4.5cqw;
+  border-radius: 999px;
+  font-family: -apple-system, sans-serif;
+  font-size: 3.3cqw;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  white-space: nowrap;
+}
+
+#store-toast.show { opacity: 1; }
+
+/* Desktop Preview (tall landscape browser window): keep a clean centered 9:16 portrait preview frame! */
+@media (orientation: landscape) and (min-height: 541px) {
+  #stage {
+    aspect-ratio: 1080 / 1918;
+    height: min(100vh, 100dvh);
+    width: auto;
+    max-width: 100vw;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  }
+
+  #scene-inner, #fx-canvas {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* ============================================================================
+   MOBILE LANDSCAPE ADAPTATION (Full-Bleed Outpainted Wide Background — ZERO Mirroring!)
+   ============================================================================ */
+@media (orientation: landscape) and (max-height: 540px) {
+  #scene-bg, #ambient-canvas {
+    display: none;
+  }
+
+  #landscape-bg {
+    display: block;
+  }
+
+  #scene-inner {
+    position: relative;
+    width: max(100%, calc(100dvh * 16 / 9));
+    height: max(100%, calc(100vw * 9 / 16));
+    aspect-ratio: 16 / 9;
+    transform: translateX(-8cqw);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  #fx-canvas {
+    left: calc(50% - 8cqw);
+    top: 50%;
+    width: max(100%, calc(100dvh * 16 / 9));
+    height: max(100%, calc(100vw * 9 / 16));
+    aspect-ratio: 16 / 9;
+    transform: translate(-50%, -50%);
+  }
+
+  #scene-hand, #puzzle-hand {
+    width: 15cqh;
+    height: 15cqh;
+  }
+
+  #scene-hand::before, #puzzle-hand::before {
+    width: 6.5cqh;
+    height: 6.5cqh;
+  }
+
+  .soft-ripple {
+    width: 9.5cqh;
+    height: 9.5cqh;
+  }
+
+  /* Floating Top Banner centered above the left-center Christmas scene */
+  #ui-top {
+    top: max(calc(env(safe-area-inset-top, 0px) + 1.5cqh), 2cqh);
+    left: 37cqw;
+    width: clamp(200px, 34cqw, 360px);
+    transform: translateX(-50%);
+  }
+
+  #ui-top.ui-hidden {
+    opacity: 0;
+    transform: translate(-50%, -18px);
+  }
+
+  #mute-btn {
+    top: max(calc(env(safe-area-inset-top, 0px) + 2cqh), 2.4cqh);
+    right: max(calc(env(safe-area-inset-right, 0px) + 2cqh), 2.4cqh);
+    width: 9cqh;
+    height: 9cqh;
+    font-size: 4.5cqh;
+  }
+
+  /* Right-side Deep-Red Collection & CTA Panel (leaves full vertical height for the scene!) */
+  #ui-bottom {
+    left: auto;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: clamp(206px, 28cqw, 315px);
+    border-top: none;
+    border-left: 2px solid #b52a2e;
+    border-radius: 0;
+    justify-content: center;
+    padding:
+      max(12cqh, calc(env(safe-area-inset-top, 0px) + 10cqh))
+      max(2.4cqh, env(safe-area-inset-right, 0px))
+      max(3cqh, env(safe-area-inset-bottom, 0px))
+      2.6cqh;
+    gap: 3cqh;
+  }
+
+  #ui-bottom.ui-hidden {
+    transform: translateX(28px);
+  }
+
+  .collection-bar {
+    padding: 0;
+    gap: 2.6cqh;
+    max-height: none;
+  }
+
+  .bottom-title {
+    font-size: 4.2cqh;
+  }
+
+  .progress-pill {
+    font-size: 3.5cqh;
+    padding: 0.6cqh 2.5cqh;
+  }
+
+  .slots-row {
+    gap: 1.6cqh;
+    height: 15.5cqh;
+  }
+
+  .collect-slot {
+    border-radius: 2.2cqh;
+    padding: 0.7cqh;
+  }
+
+  .collect-slot .slot-q {
+    font-size: 5.4cqh;
+  }
+
+  .collect-slot .slot-check {
+    top: -1.4cqh;
+    right: -1.2cqh;
+    width: 5.2cqh;
+    height: 5.2cqh;
+    font-size: 3cqh;
+  }
+
+  .bottom-cta-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2.4cqh;
+    padding: 2.6cqh 0 0;
+  }
+
+  .cta-brand-left {
+    gap: 2.2cqh;
+  }
+
+  .cta-app-icon {
+    width: 11.2cqh;
+    height: 11.2cqh;
+    border-radius: 2.5cqh;
+  }
+
+  .cta-brand-name {
+    font-size: 4.6cqh;
+  }
+
+  .cta-stars {
+    font-size: 3.4cqh;
+    letter-spacing: 0.25cqh;
+  }
+
+  #bottom-cta-btn {
+    width: 100%;
+    height: 11.5cqh;
+  }
+
+  #bottom-cta-btn span {
+    font-size: 4.6cqh;
+  }
+
+  /* During Puzzle: collapse into a sleek compact horizontal CTA bar under the right-side bead tray */
+  #ui-bottom.puzzle-compact {
+    top: auto;
+    left: 53%;
+    right: max(2.6cqh, env(safe-area-inset-right, 0px));
+    bottom: max(2cqh, env(safe-area-inset-bottom, 0px));
+    width: auto;
+    border-left: none;
+    border: 1.5px solid rgba(255, 224, 175, 0.28);
+    border-radius: 2.6cqh;
+    padding: 1.4cqh 2.4cqh;
+    gap: 0;
+  }
+
+  #ui-bottom.puzzle-compact .bottom-cta-strip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    gap: 2cqh;
+  }
+
+  #ui-bottom.puzzle-compact .cta-app-icon {
+    width: 9cqh;
+    height: 9cqh;
+    border-radius: 2cqh;
+  }
+
+  #ui-bottom.puzzle-compact .cta-brand-name {
+    font-size: 4cqh;
+  }
+
+  #ui-bottom.puzzle-compact .cta-stars {
+    font-size: 2.9cqh;
+  }
+
+  #ui-bottom.puzzle-compact #bottom-cta-btn {
+    width: 30cqh;
+    height: 9.2cqh;
+  }
+
+  #ui-bottom.puzzle-compact #bottom-cta-btn span {
+    font-size: 4cqh;
+  }
+
+  /* Split-Screen Landscape Puzzle: Bead Canvas on Left 53%, Header + Wooden Tray + CTA on Right 47% */
+  #puzzle-layer {
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3cqh;
+    padding:
+      max(2.5cqh, env(safe-area-inset-top, 0px))
+      max(2.6cqh, env(safe-area-inset-right, 0px))
+      max(15cqh, calc(env(safe-area-inset-bottom, 0px) + 14.5cqh))
+      53%;
+  }
+
+  .puzzle-header {
+    width: 100%;
+    padding: 1.5cqh 3cqh;
+  }
+
+  .puzzle-header-text {
+    font-size: 4cqh;
+  }
+
+  .wood-tray-box {
+    width: 100%;
+    border-radius: 3cqh;
+    padding: 2cqh 1.8cqh;
+  }
+
+  #wood-tray-rows {
+    gap: 1.1cqh;
+  }
+
+  .wood-tray-row {
+    gap: 1.1cqh;
+  }
+
+  .wood-dimple {
+    border-radius: 0.9cqh;
+  }
+
+  .ghost-round-bead {
+    width: 8cqh;
+    height: 8cqh;
+  }
+
+  #pinch-guide {
+    left: 28.5%;
+    top: 50%;
+    gap: 2cqh;
+  }
+
+  .pinch-gesture-img {
+    width: 26cqh;
+    height: 26cqh;
+  }
+
+  .pinch-label {
+    padding: 1cqh 3.4cqh;
+    font-size: 3.4cqh;
+  }
+
+  #praise-badge {
+    left: 28.5%;
+    top: 8%;
+    font-size: 7.4cqh;
+  }
+
+  #beautiful-badge {
+    left: 28.5%;
+    top: 50%;
+    font-size: 11cqh;
+  }
+
+  /* 2-Column Landscape End Card: Logo + Play Now on Left, 3x2 Gallery on Right */
+  #endcard-layer {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    grid-template-rows: 1fr auto;
+    column-gap: 3cqw;
+    row-gap: 2.5cqh;
+    align-items: center;
+    padding:
+      max(3cqh, env(safe-area-inset-top, 0px))
+      max(3.5cqw, env(safe-area-inset-right, 0px))
+      max(3cqh, env(safe-area-inset-bottom, 0px))
+      max(3.5cqw, env(safe-area-inset-left, 0px));
+  }
+
+  .endcard-hero {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .jb-official-logo {
+    width: 92%;
+    max-height: 40cqh;
+    object-fit: contain;
+  }
+
+  .cta-wrap {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    gap: 2cqh;
+  }
+
+  #cta-btn {
+    width: 88%;
+    max-width: 52cqh;
+    height: 14cqh;
+  }
+
+  #cta-btn span {
+    font-size: 5.5cqh;
+  }
+
+  #cta-hand {
+    right: -4cqh;
+    bottom: -5cqh;
+    width: 13cqh;
+    height: 13cqh;
+  }
+
+  .replay-link {
+    font-size: 3.2cqh;
+  }
+
+  .endcard-grid-6 {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    height: 100%;
+    max-height: 90cqh;
+    align-content: center;
+    gap: 2cqh;
+  }
+
+  .scene-card {
+    border-radius: 2.6cqh;
+    padding: 1.2cqh;
+    gap: 1cqh;
+  }
+
+  .card-art {
+    aspect-ratio: 4 / 3.3;
+    border-radius: 1.8cqh;
+  }
+
+  .card-status-bar {
+    gap: 1.2cqh;
+    padding: 0.2cqh;
+  }
+
+  .pearl-dots {
+    height: 2cqh;
+    background-size: 1.3cqh 1.1cqh;
+  }
+
+  .status-badge {
+    width: 5.5cqh;
+    height: 5.5cqh;
+    font-size: 3cqh;
+  }
+
+  .badge-lock {
+    font-size: 2.5cqh;
+  }
+
+  #store-toast {
+    bottom: 4cqh;
+    padding: 2cqh 4.5cqh;
+    font-size: 3.3cqh;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <!-- LAYER 1 & 2: FIXED-CAMERA CHRISTMAS SCENE + AMBIENT ANIMATIONS + TARGET OBJECTS -->
+      <div id="scene-wrapper">
+        <div id="scene-inner">
+          <img id="scene-bg" src="@@asset_00@@" alt="Cozy Christmas Scene" draggable="false" />
+          <img id="landscape-bg" src="@@asset_01@@" alt="Cozy Christmas Scene Wide" draggable="false" />
+          <canvas id="ambient-canvas"></canvas>
+          <div id="objects-layer"></div>
+          <!-- Official Barehands Tutorial Pointer for Scene (locked to scene coordinates!) -->
+          <div id="scene-hand" aria-hidden="true">
+            <img src="@@asset_02@@" alt="" draggable="false" />
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER 3: TOP FLOATING BANNER (INDEPENDENT LAYER) -->
+      <header id="ui-top">
+        <img src="@@asset_03@@" alt="Bring Back the Colors!" draggable="false" />
+      </header>
+
+      <!-- Discreet Audio Toggle -->
+      <button id="mute-btn" type="button" aria-label="Toggle Sound">🔊</button>
+
+      <!-- LAYER 3B: DEEP-RED COLLECTION BAR + TRANSPARENT ADAPTED CTA BANNER -->
+      <footer id="ui-bottom">
+        <div class="collection-bar">
+          <div class="bottom-header">
+            <span class="bottom-title">Find the Gray Objects</span>
+            <span class="progress-pill" id="progress-pill">0/3</span>
+          </div>
+          <div class="slots-row">
+            <!-- Slot 1: Gingerbread Man (Exact real object silhouette + crisp ?) -->
+            <div class="collect-slot" data-slot="gingerbread">
+              <div class="slot-sil">
+                <img class="slot-sil-img" src="@@asset_04@@" alt="" draggable="false" />
+                <span class="slot-q" aria-hidden="true">?</span>
+              </div>
+              <img class="slot-icon" src="@@slot_gingerbread@@" alt="Gingerbread Man Restored" />
+              <span class="slot-check">✓</span>
+            </div>
+
+            <!-- Slot 2: Christmas Stocking (Exact real object silhouette + crisp ?) -->
+            <div class="collect-slot" data-slot="stocking">
+              <div class="slot-sil">
+                <img class="slot-sil-img" src="@@asset_06@@" alt="" draggable="false" />
+                <span class="slot-q" aria-hidden="true">?</span>
+              </div>
+              <img class="slot-icon" src="@@slot_stocking@@" alt="Christmas Stocking Restored" />
+              <span class="slot-check">✓</span>
+            </div>
+
+            <!-- Slot 3: Gift Box (Exact real object silhouette + crisp ?) -->
+            <div class="collect-slot" data-slot="gift">
+              <div class="slot-sil">
+                <img class="slot-sil-img" src="@@asset_08@@" alt="" draggable="false" />
+                <span class="slot-q" aria-hidden="true">?</span>
+              </div>
+              <img class="slot-icon" src="@@slot_gift@@" alt="Gift Box Restored" />
+              <span class="slot-check">✓</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transparent Bottom CTA Strip adapted seamlessly onto the Deep Red Bar -->
+        <div class="bottom-cta-strip">
+          <div class="cta-brand-left">
+            <img class="cta-app-icon" src="@@asset_10@@" alt="Jewel Bloom" draggable="false" />
+            <div class="cta-brand-meta">
+              <div class="cta-brand-name">Jewel Bloom</div>
+              <div class="cta-stars" aria-label="5 stars">★★★★★</div>
+            </div>
+          </div>
+          <button id="bottom-cta-btn" class="cta-img-btn" type="button" aria-label="Play Now">
+            <img src="@@asset_11@@" alt="" draggable="false" />
+            <span>Play Now</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- LAYER 4: FLIGHT & SPARKLE FX CANVAS -->
+      <canvas id="fx-canvas"></canvas>
+
+      <!-- LAYER 5: FRAMELESS MONOCHROME JEWEL BLOOM BEAD PUZZLE & 3-ROW WOODEN TRAY -->
+      <section id="puzzle-layer" aria-label="Jewel Bloom Bead Puzzle">
+        <div class="puzzle-header">
+          <div class="puzzle-header-text">Tap Beads &amp; Restore the Colors!</div>
+        </div>
+
+        <!-- Frameless Floating Bead Silhouette (with Zoom & Pan support!) -->
+        <div class="puzzle-board-wrap">
+          <canvas id="bead-canvas"></canvas>
+          <div id="praise-badge">Awesome!</div>
+          <div id="beautiful-badge">Beautiful!</div>
+        </div>
+
+        <!-- Pinch-to-Zoom Tutorial Guide (shown after first 2 color steps on Round 1) -->
+        <div id="pinch-guide" aria-hidden="true">
+          <img class="pinch-gesture-img" src="@@asset_12@@" alt="" draggable="false" />
+          <div class="pinch-label">Pinch to Zoom</div>
+        </div>
+
+        <!-- 3-Row Grooved Wooden Bead Organizer Tray -->
+        <div class="wood-tray-box">
+          <div id="wood-tray-rows"></div>
+        </div>
+
+        <div id="drag-ghost"></div>
+        <div id="puzzle-hand" aria-hidden="true">
+          <img src="@@asset_02@@" alt="" draggable="false" />
+        </div>
+      </section>
+
+      <!-- LAYER 6: SCENE RESTORED BANNER -->
+      <div id="celebration-banner">
+        <h2>Christmas Restored!</h2>
+        <p>Every color shines bright again</p>
+      </div>
+
+      <!-- LAYER 7: OFFICIAL UI-MATCHED END CARD (3x2 GALLERY + OFFICIAL 3D LOGO + PLAY NOW) -->
+      <section id="endcard-layer" aria-label="Download Jewel Bloom">
+        <div class="endcard-hero">
+          <img class="jb-official-logo" src="@@asset_13@@" alt="Jewel Bloom" draggable="false" />
+        </div>
+
+        <!-- 3x2 Polaroid Level Gallery (Card 1 Completed Green Check + Cards 2-6 Locked HD Scenes) -->
+        <div class="endcard-grid-6">
+          <div class="scene-card completed-card" data-scene="restored">
+            <div class="card-art"><img src="@@asset_14@@" alt="Christmas Room Restored" /></div>
+            <div class="card-status-bar">
+              <span class="pearl-dots"></span>
+              <span class="status-badge badge-done">✓</span>
+              <span class="pearl-dots"></span>
+            </div>
+          </div>
+
+          <div class="scene-card" data-scene="santa">
+            <div class="card-art"><img src="@@asset_15@@" alt="Santa & Kitten" /></div>
+            <div class="card-status-bar">
+              <span class="pearl-dots"></span>
+              <span class="status-badge badge-lock">🔒</span>
+              <span class="pearl-dots"></span>
+            </div>
+          </div>
+
+          <div class="scene-card" data-scene="camping">
+            <div class="card-art"><img src="@@asset_16@@" alt="Snowy Mountain Camp" /></div>
+            <div class="card-status-bar">
+              <span class="pearl-dots"></span>
+              <span class="status-badge badge-lock">🔒</span>
+              <span class="pearl-dots"></span>
+            </div>
+          </div>
+
+          <div class="scene-card" data-scene="dinner">
+            <div class="card-art"><img src="@@asset_17@@" alt="Holiday Feast" /></div>
+            <div class="card-status-bar">
+              <span class="pearl-dots"></span>
+              <span class="status-badge badge-lock">🔒</span>
+              <span class="pearl-dots"></span>
+            </div>
+          </div>
+
+          <div class="scene-card" data-scene="bedroom">
+            <div class="card-art"><img src="@@asset_18@@" alt="Pink Bedroom" /></div>
+            <div class="card-status-bar">
+              <span class="pearl-dots"></span>
+              <span class="status-badge badge-lock">🔒</span>
+              <span class="pearl-dots"></span>
+            </div>
+          </div>
+
+          <div class="scene-card" data-scene="carnival">
+            <div class="card-art"><img src="@@asset_19@@" alt="Winter Park" /></div>
+            <div class="card-status-bar">
+              <span class="pearl-dots"></span>
+              <span class="status-badge badge-lock">🔒</span>
+              <span class="pearl-dots"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-wrap">
+          <button id="cta-btn" class="cta-img-btn" type="button" aria-label="PLAY NOW">
+            <img src="@@asset_11@@" alt="" draggable="false" />
+            <span>PLAY NOW</span>
+            <img id="cta-hand" src="@@asset_02@@" alt="" draggable="false" aria-hidden="true" />
+          </button>
+          <button id="replay-btn" class="replay-link" type="button">Replay Christmas Scene</button>
+        </div>
+      </section>
+
+      <div id="store-toast"></div>
+    </div>
+  </div>
+  <script>
+/*@@RUNTIME@@*/
+    window.__PLAYABLE_CONFIG__ = window.__TEMPLATE__.settings;
+    window.__INLINE_AUDIO__ = {"bgm":"@@asset_20@@","select":"@@asset_21@@","bead":"@@asset_22@@","found":"@@asset_23@@","wrong":"@@asset_24@@","colorComplete":"@@asset_25@@","objectComplete":"@@asset_26@@","complete":"@@asset_27@@"};
+  </script>
+  <script>
+/* === js/sdk.js === */
+// Playable Ad Network SDK Adapter (MRAID, FbPlayableAd, Google ExitApi, IronSource DAPI, AppLovin, Unity)
+(function (global) {
+  const STORE_URLS = {ios:window.__TEMPLATE__.settings.iosUrl, android:window.__TEMPLATE__.settings.androidUrl, default:window.__TEMPLATE__.settings.iosUrl};
+
+  function getStoreUrl() {
+    const ua = navigator.userAgent || "";
+    if (/android/i.test(ua)) return STORE_URLS.android;
+    if (/iPad|iPhone|iPod/.test(ua)) return STORE_URLS.ios;
+    return STORE_URLS.default;
+  }
+
+  const PlayableSDK = {
+    storeUrls: STORE_URLS,
+    isReady: false,
+
+    init(onReady) {
+      const bindLifecycle = () => {
+        // MRAID 2.0/3.0 viewability & audioVolumeChange compliance (required by AppLovin)
+        try {
+          if (typeof global.mraid !== "undefined" && global.mraid.addEventListener) {
+            global.mraid.addEventListener("viewableChange", (viewable) => {
+              if (global.ChristmasAudio && global.ChristmasAudio.setSystemMuted) {
+                global.ChristmasAudio.setSystemMuted(viewable === false);
+              }
+            });
+            global.mraid.addEventListener("audioVolumeChange", (vol) => {
+              if (global.ChristmasAudio && global.ChristmasAudio.setExternalVolume) {
+                global.ChristmasAudio.setExternalVolume(vol);
+              }
+            });
+            global.mraid.addEventListener("sizeChange", () => {
+              global.dispatchEvent(new Event("resize"));
+            });
+            if (typeof global.mraid.setOrientationProperties === "function") {
+              global.mraid.setOrientationProperties({
+                allowOrientationChange: true,
+                forceOrientation: "none"
+              });
+            }
+          }
+        } catch (e) {}
+
+        // Standard WebView visibility / pagehide audio pause
+        document.addEventListener("visibilitychange", () => {
+          if (global.ChristmasAudio && global.ChristmasAudio.setSystemMuted) {
+            global.ChristmasAudio.setSystemMuted(document.hidden);
+          }
+        });
+        global.addEventListener("pagehide", () => {
+          if (global.ChristmasAudio && global.ChristmasAudio.setSystemMuted) {
+            global.ChristmasAudio.setSystemMuted(true);
+          }
+        });
+      };
+
+      try {
+        if (typeof global.mraid !== "undefined") {
+          if (global.mraid.getState && global.mraid.getState() === "loading") {
+            global.mraid.addEventListener("ready", () => {
+              this.isReady = true;
+              bindLifecycle();
+              onReady && onReady();
+            });
+            return;
+          }
+        }
+        if (typeof global.dapi !== "undefined" && global.dapi.isReady) {
+          if (!global.dapi.isReady()) {
+            global.dapi.addEventListener("ready", () => {
+              this.isReady = true;
+              bindLifecycle();
+              onReady && onReady();
+            });
+            return;
+          }
+        }
+      } catch (e) {
+        // Ignore SDK init errors in standalone preview
+      }
+      this.isReady = true;
+      bindLifecycle();
+      onReady && onReady();
+    },
+
+    trackEvent(name, detail) {
+      // Hook for ad network analytics / playable telemetry
+      if (typeof global.playableEvent === "function") {
+        try { global.playableEvent(name, detail); } catch (e) {}
+      }
+    },
+
+    openStore(source = "cta") {
+      const url = getStoreUrl();
+      this.trackEvent("cta_click", { source, url });
+      try {
+        if (typeof global.FbPlayableAd !== "undefined" && global.FbPlayableAd.onCTAClick) {
+          global.FbPlayableAd.onCTAClick();
+          return;
+        }
+        if (typeof global.ExitApi !== "undefined" && global.ExitApi.exit) {
+          global.ExitApi.exit();
+          return;
+        }
+        if (typeof global.dapi !== "undefined" && global.dapi.openStoreUrl) {
+          global.dapi.openStoreUrl();
+          return;
+        }
+        if (typeof global.mraid !== "undefined" && global.mraid.open) {
+          global.mraid.open(url);
+          return;
+        }
+        if (typeof global.playableSDK !== "undefined" && global.playableSDK.openAppStore) {
+          global.playableSDK.openAppStore();
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      // Standalone browser preview fallback: open in new tab or show toast
+      const win = global.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        global.dispatchEvent(new CustomEvent("playable:storeFallback", { detail: { url, source } }));
+      }
+    }
+  };
+
+  global.PlayableSDK = PlayableSDK;
+})(window);
+
+
+/* === js/levels.js === */
+window.JEWEL_LEVELS = window.__TEMPLATE__.levels;
+
+
+/* === js/audio.js === */
+// Production AppLovin-Proven Playable Audio Engine (iOS WKWebView + Android WebView)
+// Mirrors the proven Web Audio architecture:
+// 1. Synchronous atob() -> ArrayBuffer preloading for data: URIs (never fetch("data:...") which fails on iOS WKWebView!)
+// 2. Single AudioContext created & resumed inside the first user gesture, decoding all tracks cleanly
+// 3. Seamless looping BGM + unlimited zero-latency overlapping SFX + _playBufferOrWait for very-first-tap SFX
+// 4. Built-in subtle Web Audio synth fallback if a buffer is still decoding
+(function (global) {
+  class ChristmasAudio {
+    constructor() {
+      this.ctx = null;
+      this.masterGain = null;
+      this.bgmGain = null;
+      this.sfxGain = null;
+      this.buffers = new Map();
+      this._rawCache = new Map();
+      this._decodePromises = new Map();
+      this._decoded = false;
+      this.muted = global.__TEMPLATE__.settings.startMuted;
+      this.externalVolume = 1;
+      this.suspendedByPage = false;
+      this.unlocked = false;
+      this._bgmStarted = false;
+      this.bgmNode = null;
+      this.lastBeadSoundAt = 0;
+      this.lastHapticAt = 0;
+
+      this.preload();
+
+      // Unlock & decode inside the very first user gesture (covers iOS touchstart/touchend + pointerdown + click)
+      const onGesture = () => {
+        this.unlockAndStartBgm();
+        if (this.unlocked && this.ctx && this.ctx.state === "running") {
+          window.removeEventListener("touchstart", onGesture, true);
+          window.removeEventListener("touchend", onGesture, true);
+          window.removeEventListener("pointerdown", onGesture, true);
+          window.removeEventListener("click", onGesture, true);
+        }
+      };
+      window.addEventListener("touchstart", onGesture, { capture: true, passive: true });
+      window.addEventListener("touchend", onGesture, { capture: true, passive: true });
+      window.addEventListener("pointerdown", onGesture, { capture: true, passive: true });
+      window.addEventListener("click", onGesture, { capture: true, passive: true });
+    }
+
+    getAudioMap() {
+      if (global.__INLINE_AUDIO__) return global.__INLINE_AUDIO__;
+      return {
+        bgm: "assets/sfx/bgm_xmas_loop.mp3?v=22",
+        select: "assets/sfx/sfx_select.mp3?v=32",
+        bead: "assets/sfx/sfx_bead_warm.mp3?v=32",
+        found: "assets/sfx/sfx_found.mp3?v=22",
+        wrong: "assets/sfx/sfx_wrong.mp3",
+        colorComplete: "assets/sfx/sfx_color_complete.mp3?v=32",
+        objectComplete: "assets/sfx/sfx_object_complete.mp3?v=25",
+        complete: "assets/sfx/sfx_complete.mp3?v=32"
+      };
+    }
+
+    preload() {
+      const map = this.getAudioMap();
+      for (const [key, src] of Object.entries(map)) {
+        if (typeof src !== "string" || !src) continue;
+        if (src.startsWith("data:")) {
+          try {
+            const commaIdx = src.indexOf(",");
+            if (commaIdx === -1) continue;
+            const b64 = src.slice(commaIdx + 1);
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            this._rawCache.set(key, bytes.buffer);
+          } catch (e) {}
+        } else {
+          fetch(src)
+            .then((r) => r.arrayBuffer())
+            .then((ab) => {
+              this._rawCache.set(key, ab);
+              if (this.ctx && this._decoded && !this.buffers.has(key)) {
+                this._decodeOne(key, ab);
+              }
+            })
+            .catch(() => {});
+        }
+      }
+    }
+
+    _decodeOne(key, ab) {
+      if (!this.ctx || !ab) return null;
+      const p = new Promise((resolve) => {
+        try {
+          const copy = ab.slice(0);
+          const maybePromise = this.ctx.decodeAudioData(
+            copy,
+            (decoded) => {
+              this.buffers.set(key, decoded);
+              if (key === "bgm" && this.unlocked && !this._bgmStarted) {
+                this._startBgmLoop();
+              }
+              resolve(decoded);
+            },
+            () => resolve(null)
+          );
+          if (maybePromise && typeof maybePromise.then === "function") {
+            maybePromise
+              .then((decoded) => {
+                if (decoded && !this.buffers.has(key)) {
+                  this.buffers.set(key, decoded);
+                  if (key === "bgm" && this.unlocked && !this._bgmStarted) {
+                    this._startBgmLoop();
+                  }
+                }
+                resolve(decoded || null);
+              })
+              .catch(() => resolve(null));
+          }
+        } catch (e) {
+          resolve(null);
+        }
+      });
+      this._decodePromises.set(key, p);
+      return p;
+    }
+
+    unlockAndStartBgm() {
+      this.suspendedByPage = false;
+      if (!this.ctx) {
+        const AC = global.AudioContext || global.webkitAudioContext;
+        if (!AC) return;
+        try {
+          this.ctx = new AC();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.muted ? 0 : this.externalVolume;
+          this.masterGain.connect(this.ctx.destination);
+
+          this.bgmGain = this.ctx.createGain();
+          this.bgmGain.gain.value = global.__TEMPLATE__.settings.bgmVolume;
+          this.bgmGain.connect(this.masterGain);
+
+          this.sfxGain = this.ctx.createGain();
+          this.sfxGain.gain.value = global.__TEMPLATE__.settings.sfxVolume;
+          this.sfxGain.connect(this.masterGain);
+        } catch (e) {
+          return;
+        }
+      }
+
+      if (this.ctx.state === "suspended" && !this.suspendedByPage) {
+        try {
+          const rp = this.ctx.resume();
+          if (rp && rp.catch) rp.catch(() => {});
+        } catch (e) {}
+      }
+
+      // Play a 1-sample silent buffer once to guarantee iOS Safari / WKWebView unlocks the audio hardware
+      if (!this.unlocked) {
+        this.unlocked = true;
+        try {
+          const silentBuf = this.ctx.createBuffer(1, 1, 22050);
+          const src = this.ctx.createBufferSource();
+          src.buffer = silentBuf;
+          src.connect(this.ctx.destination);
+          src.start(0);
+        } catch (e) {}
+      }
+
+      if (!this._decoded && this.ctx) {
+        this._decoded = true;
+        for (const [key, ab] of this._rawCache.entries()) {
+          this._decodeOne(key, ab);
+        }
+      }
+
+      if (this.buffers.has("bgm") && !this._bgmStarted) {
+        this._startBgmLoop();
+      }
+      this._applyMasterGain();
+    }
+
+    _startBgmLoop() {
+      if (this._bgmStarted || !this.ctx || !this.buffers.has("bgm")) return;
+      this._bgmStarted = true;
+      try {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.buffers.get("bgm");
+        src.loop = true;
+        src.connect(this.bgmGain);
+        src.start(this.ctx.currentTime);
+        this.bgmNode = src;
+      } catch (e) {
+        this._bgmStarted = false;
+      }
+    }
+
+    _applyMasterGain() {
+      if (!this.masterGain || !this.ctx) return;
+      const target = this.muted || this.suspendedByPage ? 0 : Math.max(0, Math.min(1, this.externalVolume));
+      try {
+        this.masterGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.025);
+      } catch (e) {
+        this.masterGain.gain.value = target;
+      }
+    }
+
+    setExternalVolume(vol) {
+      if (vol === null || vol === undefined) return;
+      if (typeof vol === "number" && Number.isFinite(vol)) {
+        this.externalVolume = vol > 1 ? Math.max(0, Math.min(1, vol / 100)) : Math.max(0, Math.min(1, vol));
+        this._applyMasterGain();
+      }
+    }
+
+    setSystemMuted(flag) {
+      this.suspendedByPage = Boolean(flag);
+      if (this.ctx) {
+        if (this.suspendedByPage) {
+          try { this.ctx.suspend().catch(() => {}); } catch (e) {}
+        } else if (this.unlocked) {
+          try { this.ctx.resume().catch(() => {}); } catch (e) {}
+        }
+      }
+      this._applyMasterGain();
+    }
+
+    toggleMute() {
+      this.muted = !this.muted;
+      this._applyMasterGain();
+      return this.muted;
+    }
+
+    triggerHaptic(pattern) {
+      if (this.muted || this.suspendedByPage) return;
+      try {
+        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+          navigator.vibrate(pattern);
+        }
+      } catch (e) {}
+    }
+
+    _playBuffer(key, vol = 1.0, rate = 1.0) {
+      if (!this.ctx || this.muted || this.suspendedByPage) return false;
+      const buf = this.buffers.get(key);
+      if (!buf) return false;
+      try {
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = Math.max(0.6, Math.min(1.6, rate));
+        const g = this.ctx.createGain();
+        g.gain.value = Math.max(0, Math.min(1.5, vol));
+        src.connect(g);
+        g.connect(this.sfxGain);
+        src.start(this.ctx.currentTime);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    _playBufferOrWait(key, vol = 1.0, rate = 1.0) {
+      if (this._playBuffer(key, vol, rate)) return true;
+      const pending = this._decodePromises.get(key);
+      if (!pending) return false;
+      pending.then(() => {
+        this._playBuffer(key, vol, rate);
+      });
+      return true;
+    }
+
+    _synthPop() {}
+
+    // --- ALL INTERACTIVE SFX ---
+    playObjectFound() {
+      this.unlockAndStartBgm();
+      this.triggerHaptic(14);
+      if (!this._playBufferOrWait("found", 1.0, 1.0)) {
+        this._synthPop(660, 0.09, 0.24);
+      }
+    }
+
+    playTap() {
+      this.unlockAndStartBgm();
+      if (!this._playBufferOrWait("select", 0.96, 1.0)) {
+        this._synthPop(520, 0.05, 0.18);
+      }
+    }
+
+    playSelectTray() {
+      this.unlockAndStartBgm();
+      this.triggerHaptic(12);
+      if (!this._playBufferOrWait("select", 0.98, 1.08)) {
+        this._synthPop(580, 0.055, 0.2);
+      }
+    }
+
+    playWrongTap() {
+      this.unlockAndStartBgm();
+      this.triggerHaptic([20, 20, 20]);
+      if (!this._playBufferOrWait("wrong", 0.92, 1.0)) {
+        this._synthPop(180, 0.08, 0.2);
+      }
+    }
+
+    playFlyWhoosh() {
+      // Kept clean so object-found SFX shines clearly
+    }
+
+    playShimmerReveal() {
+      // Foreground transform SFX removed per user request
+    }
+
+    // Deep, muted, warm ASMR bead-snap sound synced to landing frames!
+    playBeadPop(pitchIndex = 0) {
+      if (this.muted || this.suspendedByPage) return;
+      const now = performance.now();
+      if (now - this.lastBeadSoundAt < 34) return;
+      this.lastBeadSoundAt = now;
+
+      if (now - this.lastHapticAt >= 52) {
+        this.lastHapticAt = now;
+        this.triggerHaptic(10);
+      }
+
+      const rate = 0.92 + (pitchIndex % 12) * 0.018;
+      if (!this._playBuffer("bead", 1.05, rate)) {
+        this._synthPop(260 + (pitchIndex % 8) * 18, 0.045, 0.22);
+      }
+    }
+
+    playColorComplete() {
+      this.triggerHaptic(12);
+      this._playBufferOrWait("colorComplete", 0.96, 1.0);
+    }
+
+    playLevelComplete() {
+      this.triggerHaptic([16, 28, 24]);
+      this._playBufferOrWait("objectComplete", 1.0, 1.0);
+    }
+
+    playCollectSuccess() {
+      this._playBufferOrWait("complete", 0.84, 1.04);
+    }
+
+    playGrandCelebration() {
+      this.triggerHaptic([24, 36, 36]);
+    }
+  }
+
+  global.ChristmasAudio = new ChristmasAudio();
+})(window);
+
+
+/* === js/ambient.js === */
+// Full-Scene Independent Ambient Animation Engine (Fixed Camera — Zero Whole-Background Sway)
+// Continues running smoothly even during the foreground bead puzzle!
+(function (global) {
+  class AmbientScene {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext("2d");
+      this.W = 1080;
+      this.H = 1918;
+      this.canvas.width = this.W;
+      this.canvas.height = this.H;
+      this.celebrating = false;
+      this.celebrationStart = 0;
+
+      // Window snowflakes (both main window & left partial window behind tree)
+      this.snowflakes = [];
+      for (let i = 0; i < 82; i++) {
+        const leftWin = i < 12;
+        this.snowflakes.push({
+          leftWin,
+          x: leftWin ? (14 + Math.random() * 98) : (352 + Math.random() * 256),
+          y: leftWin ? (340 + Math.random() * 145) : (320 + Math.random() * 448),
+          r: 1.8 + Math.random() * 3.5,
+          vy: 24 + Math.random() * 36,
+          vx: -12 + Math.random() * 22,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.48 + Math.random() * 0.5
+        });
+      }
+
+      // Fireplace rising embers
+      this.embers = [];
+      for (let i = 0; i < 28; i++) {
+        this.embers.push(this.makeEmber(true));
+      }
+
+      // Hot cocoa rising steam puffs (graceful curling cream wisps)
+      this.steams = [];
+      for (let i = 0; i < 12; i++) {
+        this.steams.push({
+          x: 158 + (Math.random() - 0.5) * 24,
+          y: 1246 - Math.random() * 110,
+          r: 10 + Math.random() * 14,
+          vy: 20 + Math.random() * 16,
+          phase: Math.random() * Math.PI * 2,
+          life: Math.random()
+        });
+      }
+
+      // Snow globe internal flakes (center ~912, 1338, radius ~72)
+      this.globeFlakes = [];
+      for (let i = 0; i < 38; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const dist = Math.random() * 64;
+        this.globeFlakes.push({
+          x: 912 + Math.cos(ang) * dist,
+          y: 1338 + Math.sin(ang) * dist,
+          r: 1.4 + Math.random() * 2.2,
+          vy: 11 + Math.random() * 16,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      // Christmas tree fairy lights (alternating warm gold/crimson/ivory twinkle)
+      this.treeLights = [
+        { x: 148, y: 315, c: "#ffe680" }, { x: 192, y: 356, c: "#ff785a" },
+        { x: 108, y: 392, c: "#fff3b8" }, { x: 245, y: 422, c: "#ffd866" },
+        { x: 158, y: 468, c: "#ff8566" }, { x: 64,  y: 492, c: "#ffe985" },
+        { x: 295, y: 505, c: "#fff1b0" }, { x: 128, y: 548, c: "#ffd252" },
+        { x: 215, y: 590, c: "#ff7355" }, { x: 45,  y: 618, c: "#fff0a8" },
+        { x: 328, y: 615, c: "#ffe066" }, { x: 162, y: 668, c: "#fff2bd" },
+        { x: 282, y: 695, c: "#ff8c5a" }, { x: 95,  y: 722, c: "#ffd966" },
+        { x: 352, y: 748, c: "#fff0b5" }, { x: 248, y: 792, c: "#ffe066" },
+        { x: 392, y: 825, c: "#ff7c58" }, { x: 422, y: 888, c: "#ffe880" }
+      ];
+
+      // Tree ornaments & hanging bells/wreath shimmer points (independent pendulum sway glints)
+      this.ornaments = [
+        { x: 62,  y: 495, r: 22, ph: 0.0, sp: 1.7 }, // gold bauble left
+        { x: 266, y: 458, r: 18, ph: 1.2, sp: 1.9 }, // red bauble upper-right
+        { x: 98,  y: 615, r: 26, ph: 2.1, sp: 1.5 }, // left golden bell
+        { x: 145, y: 620, r: 26, ph: 2.4, sp: 1.5 }, // right golden bell
+        { x: 318, y: 622, r: 22, ph: 0.7, sp: 2.0 }, // red bauble mid-right
+        { x: 44,  y: 716, r: 24, ph: 1.8, sp: 1.6 }, // red bauble lower-left
+        { x: 142, y: 766, r: 22, ph: 3.1, sp: 1.8 }, // gold bauble lower
+        { x: 916, y: 292, r: 34, ph: 0.5, sp: 1.4 }, // wreath bow shimmer
+        { x: 238, y: 545, r: 24, ph: 2.7, sp: 1.6 }  // angel ornament shimmer
+      ];
+
+      // Celebration golden starlight
+      this.starlights = [];
+      for (let i = 0; i < 46; i++) {
+        this.starlights.push({
+          x: 40 + Math.random() * 1000,
+          y: 210 + Math.random() * 1360,
+          r: 3 + Math.random() * 7.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 1.8 + Math.random() * 2.5
+        });
+      }
+    }
+
+    makeEmber(randomY = false) {
+      return {
+        x: 868 + Math.random() * 176,
+        y: randomY ? (800 + Math.random() * 195) : (972 + Math.random() * 32),
+        r: 1.5 + Math.random() * 2.8,
+        vy: 32 + Math.random() * 48,
+        vx: (Math.random() - 0.5) * 20,
+        life: randomY ? Math.random() : 0,
+        phase: Math.random() * Math.PI * 2
+      };
+    }
+
+    startCelebration() {
+      this.celebrating = true;
+      this.celebrationStart = performance.now();
+    }
+
+    updateAndDraw(dt, nowMs) {
+      const ctx = this.ctx;
+      const t = nowMs * 0.001;
+      ctx.clearRect(0, 0, this.W, this.H);
+
+      // 1. WINDOW SNOWFALL (strictly clipped to glass panes)
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(14, 342, 96, 138);   // small left window behind tree
+      ctx.rect(358, 326, 114, 152); // main top-left
+      ctx.rect(488, 326, 114, 152); // main top-right
+      ctx.rect(358, 492, 114, 134); // main mid-left
+      ctx.rect(488, 492, 114, 134); // main mid-right
+      ctx.rect(358, 638, 114, 128); // main bot-left
+      ctx.rect(488, 638, 114, 128); // main bot-right
+      ctx.clip();
+
+      for (const s of this.snowflakes) {
+        s.y += s.vy * dt;
+        s.x += (s.vx + Math.sin(t * 1.5 + s.phase) * 15) * dt;
+        if (s.leftWin) {
+          if (s.y > 482) { s.y = 340; s.x = 16 + Math.random() * 92; }
+          if (s.x < 12) s.x = 108;
+          if (s.x > 110) s.x = 14;
+        } else {
+          if (s.y > 772) { s.y = 320; s.x = 352 + Math.random() * 255; }
+          if (s.x < 345) s.x = 610;
+          if (s.x > 612) s.x = 348;
+        }
+        ctx.fillStyle = `rgba(255, 252, 245, ${s.alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 2. FIREPLACE FLAMES, EMBERS & AMBIENT FIRELIGHT WASH
+      const fireFlicker = 0.85 + Math.sin(t * 7.6) * 0.08 + Math.sin(t * 13.7) * 0.05;
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+
+      const fireGrad = ctx.createRadialGradient(955, 920, 20, 955, 920, 345);
+      fireGrad.addColorStop(0, `rgba(255, 174, 58, ${0.38 * fireFlicker})`);
+      fireGrad.addColorStop(0.5, `rgba(255, 112, 32, ${0.16 * fireFlicker})`);
+      fireGrad.addColorStop(1, "rgba(255, 90, 20, 0)");
+      ctx.fillStyle = fireGrad;
+      ctx.beginPath();
+      ctx.arc(955, 920, 345, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dancing flames clipped to firebox
+      ctx.beginPath();
+      ctx.rect(822, 770, 255, 250);
+      ctx.clip();
+      const tongues = [
+        { cx: 908, cy: 968, w: 36, h: 122, sp: 6.4, ph: 0.0 },
+        { cx: 956, cy: 962, w: 46, h: 158, sp: 7.9, ph: 1.5 },
+        { cx: 1004, cy: 970, w: 34, h: 112, sp: 6.8, ph: 3.1 },
+        { cx: 942, cy: 972, w: 28, h: 98, sp: 9.2, ph: 4.3 }
+      ];
+      for (const fl of tongues) {
+        const sway = Math.sin(t * fl.sp + fl.ph) * 12;
+        const hMod = fl.h * (0.88 + Math.sin(t * (fl.sp * 1.25) + fl.ph) * 0.16);
+        const fg = ctx.createLinearGradient(fl.cx, fl.cy, fl.cx + sway, fl.cy - hMod);
+        fg.addColorStop(0, "rgba(255, 232, 110, 0.48)");
+        fg.addColorStop(0.52, "rgba(255, 134, 34, 0.34)");
+        fg.addColorStop(1, "rgba(255, 70, 12, 0)");
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.moveTo(fl.cx - fl.w, fl.cy);
+        ctx.quadraticCurveTo(fl.cx - fl.w * 0.45, fl.cy - hMod * 0.62, fl.cx + sway, fl.cy - hMod);
+        ctx.quadraticCurveTo(fl.cx + fl.w * 0.45, fl.cy - hMod * 0.62, fl.cx + fl.w, fl.cy);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Rising glowing embers
+      for (const e of this.embers) {
+        e.y -= e.vy * dt;
+        e.x += (e.vx + Math.sin(t * 3.2 + e.phase) * 15) * dt;
+        e.life += dt * 0.44;
+        if (e.life > 1 || e.y < 780) Object.assign(e, this.makeEmber(false));
+        const alpha = Math.sin(e.life * Math.PI) * 0.9;
+        ctx.fillStyle = `rgba(255, 218, 110, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 3. SWAYING CANDLE FLAMES & LANTERN GLOWS
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      const candles = [
+        { x: 716, y: 368, h: 36, w: 11, sp: 5.8, ph: 0.2 },
+        { x: 778, y: 418, h: 30, w: 9.5, sp: 6.7, ph: 2.1 }
+      ];
+      for (const c of candles) {
+        const sway = Math.sin(t * c.sp + c.ph) * 3.8;
+        const stretch = 1 + Math.sin(t * c.sp * 1.6 + c.ph) * 0.12;
+        const cg = ctx.createRadialGradient(c.x + sway * 0.5, c.y - c.h * 0.4, 2, c.x, c.y - c.h * 0.4, 62 * stretch);
+        cg.addColorStop(0, "rgba(255, 246, 185, 0.55)");
+        cg.addColorStop(0.45, "rgba(255, 178, 65, 0.24)");
+        cg.addColorStop(1, "rgba(255, 120, 20, 0)");
+        ctx.fillStyle = cg;
+        ctx.beginPath();
+        ctx.arc(c.x + sway * 0.5, c.y - c.h * 0.4, 62 * stretch, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Painted swaying teardrop flame
+        ctx.fillStyle = "rgba(255, 248, 200, 0.72)";
+        ctx.beginPath();
+        ctx.moveTo(c.x, c.y);
+        ctx.quadraticCurveTo(c.x - c.w, c.y - c.h * 0.45, c.x + sway, c.y - c.h * stretch);
+        ctx.quadraticCurveTo(c.x + c.w, c.y - c.h * 0.45, c.x, c.y);
+        ctx.fill();
+      }
+
+      // Lantern warm flicker glows (windowsill + table)
+      const lanterns = [
+        { x: 438, y: 726, r: 72, sp: 5.2, ph: 1.0, int: 0.46 },
+        { x: 124, y: 1492, r: 88, sp: 4.6, ph: 2.8, int: 0.50 }
+      ];
+      for (const gl of lanterns) {
+        const flick = 0.86 + Math.sin(t * gl.sp + gl.ph) * 0.1 + Math.sin(t * gl.sp * 1.9) * 0.05;
+        const g = ctx.createRadialGradient(gl.x, gl.y, 4, gl.x, gl.y, gl.r * flick);
+        g.addColorStop(0, `rgba(255, 242, 178, ${gl.int * flick})`);
+        g.addColorStop(0.48, `rgba(255, 175, 65, ${gl.int * 0.45 * flick})`);
+        g.addColorStop(1, "rgba(255, 130, 30, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(gl.x, gl.y, gl.r * flick, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. CHRISTMAS TREE TOP STAR, FAIRY LIGHTS & ORNAMENT/CURTAIN/WREATH SWAY SHIMMERS
+      const boost = this.celebrating ? 1.55 : 1.0;
+      const starPulse = (0.85 + Math.sin(t * 2.8) * 0.15) * boost;
+      const starG = ctx.createRadialGradient(152, 232, 6, 152, 232, 98 * starPulse);
+      starG.addColorStop(0, `rgba(255, 250, 204, ${Math.min(0.88, 0.58 * starPulse)})`);
+      starG.addColorStop(0.5, `rgba(255, 208, 86, ${Math.min(0.48, 0.28 * starPulse)})`);
+      starG.addColorStop(1, "rgba(255, 190, 60, 0)");
+      ctx.fillStyle = starG;
+      ctx.beginPath();
+      ctx.arc(152, 232, 98 * starPulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Alternating twinkling fairy lights
+      this.treeLights.forEach((lt, idx) => {
+        const tw = 0.42 + 0.58 * Math.sin(t * 3.2 + idx * 1.15);
+        const rad = (12 + tw * 11) * (this.celebrating ? 1.25 : 1);
+        const lg = ctx.createRadialGradient(lt.x, lt.y, 1, lt.x, lt.y, rad);
+        lg.addColorStop(0, "#ffffff");
+        lg.addColorStop(0.35, lt.c);
+        lg.addColorStop(1, "rgba(255, 220, 120, 0)");
+        ctx.globalAlpha = Math.min(1, (0.38 + tw * 0.62) * (this.celebrating ? 1.2 : 1));
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.arc(lt.x, lt.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Independent pendulum specular glints on tree baubles, bells, angel & wreath
+      for (const o of this.ornaments) {
+        const sw = Math.sin(t * o.sp + o.ph);
+        const gx = o.x + sw * 4.5;
+        const gy = o.y + Math.abs(sw) * 1.5;
+        const alpha = (0.14 + 0.16 * (0.5 + 0.5 * Math.sin(t * o.sp * 1.4 + o.ph))) * boost;
+        const og = ctx.createRadialGradient(gx, gy, 1, gx, gy, o.r);
+        og.addColorStop(0, `rgba(255, 248, 210, ${Math.min(0.55, alpha)})`);
+        og.addColorStop(1, "rgba(255, 224, 140, 0)");
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = og;
+        ctx.beginPath();
+        ctx.arc(gx, gy, o.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Gentle curtain & pine-branch breathing shimmer
+      const curtainSway = Math.sin(t * 1.15) * 6;
+      const cg2 = ctx.createRadialGradient(485 + curtainSway, 295, 10, 485 + curtainSway, 295, 130);
+      cg2.addColorStop(0, "rgba(255, 220, 155, 0.09)");
+      cg2.addColorStop(1, "rgba(255, 220, 155, 0)");
+      ctx.fillStyle = cg2;
+      ctx.beginPath();
+      ctx.arc(485 + curtainSway, 295, 130, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 5. HOT COCOA RISING STEAM (graceful curling cream plumes)
+      ctx.save();
+      for (const st of this.steams) {
+        st.y -= st.vy * dt;
+        st.life += dt * 0.36;
+        if (st.life > 1 || st.y < 1118) {
+          st.y = 1244;
+          st.x = 158 + (Math.random() - 0.5) * 20;
+          st.life = 0;
+          st.r = 10 + Math.random() * 11;
+        }
+        const sx = st.x + Math.sin(t * 2.2 + st.phase) * 14;
+        const rad = st.r * (0.72 + st.life * 1.25);
+        const alpha = Math.sin(st.life * Math.PI) * 0.28;
+        const sg = ctx.createRadialGradient(sx, st.y, 2, sx, st.y, rad);
+        sg.addColorStop(0, `rgba(255, 250, 240, ${alpha})`);
+        sg.addColorStop(1, "rgba(255, 250, 240, 0)");
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(sx, st.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // 6. SNOW GLOBE INTERNAL SNOWFALL + GLASS SHIMMER
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(912, 1338, 70, 0, Math.PI * 2);
+      ctx.clip();
+      for (const gf of this.globeFlakes) {
+        gf.y += gf.vy * dt;
+        gf.x += Math.sin(t * 1.9 + gf.phase) * 10 * dt;
+        if (gf.y > 1408) {
+          gf.y = 1270;
+          gf.x = 850 + Math.random() * 124;
+        }
+        ctx.fillStyle = "rgba(255, 252, 246, 0.88)";
+        ctx.beginPath();
+        ctx.arc(gf.x, gf.y, gf.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Gentle glass dome specular sweep
+      const glSweep = Math.sin(t * 1.3) * 12;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.beginPath();
+      ctx.ellipse(882 + glSweep * 0.3, 1304, 18, 8, -0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 7. SLEEPING DOG BREATHING + EAR/TAIL TWITCH (OR WAKE-UP CELEBRATION)
+      if (!this.celebrating) {
+        const breath = Math.sin(t * 2.0);
+        ctx.save();
+        // Visible warm breathing rise on dog's curled back (~275, 1035)
+        ctx.globalCompositeOperation = "soft-light";
+        const dg = ctx.createRadialGradient(275, 1036 - breath * 4.5, 8, 275, 1036, 76);
+        dg.addColorStop(0, `rgba(255, 242, 205, ${0.22 + breath * 0.12})`);
+        dg.addColorStop(1, "rgba(255, 242, 205, 0)");
+        ctx.fillStyle = dg;
+        ctx.beginPath();
+        ctx.arc(275, 1036, 76, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Periodic gentle ear twitch shimmer every ~3.6s
+        const twitchPhase = t % 3.6;
+        if (twitchPhase < 0.35) {
+          const tw = Math.sin((twitchPhase / 0.35) * Math.PI * 2) * 3;
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = "rgba(255, 232, 185, 0.38)";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(325, 1018 + tw, 12, -2.4, -0.8);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else {
+        // Dog wakes up! Bright happy eyes & wagging tail!
+        const wag = Math.sin(t * 15) * 13;
+        ctx.save();
+        ctx.fillStyle = "#2b1910";
+        ctx.beginPath();
+        ctx.ellipse(348, 1056, 7.5, 8.5, -0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(346, 1053, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(255, 238, 178, 0.9)";
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(192, 1030);
+        ctx.quadraticCurveTo(166, 1000 + wag * 0.5, 176 + wag, 984);
+        ctx.stroke();
+
+        for (let k = 0; k < 3; k++) {
+          const sy = 975 - ((t * 34 + k * 28) % 68);
+          const sx = 325 + k * 28 + Math.sin(t * 4 + k) * 8;
+          const sa = 1 - ((t * 34 + k * 28) % 68) / 68;
+          this.drawFourPointStar(ctx, sx, sy, 7.5, `rgba(255, 234, 130, ${sa})`);
+        }
+        ctx.restore();
+      }
+
+      // 8. SCENE RESTORED GOLDEN STARLIGHT
+      if (this.celebrating) {
+        const elapsed = (nowMs - this.celebrationStart) * 0.001;
+        const fade = Math.min(1, elapsed / 0.7);
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        for (const sl of this.starlights) {
+          const tw = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * sl.speed + sl.phase), 2);
+          const r = sl.r * (0.7 + tw * 0.6);
+          this.drawFourPointStar(ctx, sl.x, sl.y, r, `rgba(255, 236, 148, ${tw * 0.85 * fade})`);
+        }
+        ctx.restore();
+      }
+    }
+
+    drawFourPointStar(ctx, x, y, r, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.28;
+        const ang = (i * Math.PI) / 4;
+        const px = Math.cos(ang) * rad;
+        const py = Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  global.AmbientScene = AmbientScene;
+})(window);
+
+
+/* === js/puzzle.js === */
+// Authentic Jewel Bloom Frameless Bead Puzzle — V5 ASMR Waterfall & Silhouette-Masked Polish
+// 1) Slow, refined 1050ms top-down golden laser reveal with crystallization shimmer band & dual edge star flares
+// 2) BFS neighbor wave-diffusion fill order + varied Bézier arcs + launch pop + magnetic pull-in + micro-rotation
+//    + short same-color motion trails + 90ms elastic rebound (1.07x) + exact landing-synced ASMR SFX!
+// 3) Offscreen source-atop silhouette-masked golden completion sheen -> ZERO square/rectangular box glow!
+(function (global) {
+  const TILE_PALETTE = global.__TEMPLATE__.palette;
+
+  const PRAISE_WORDS = global.__TEMPLATE__.settings.praiseWords;
+
+  class JewelPuzzle {
+    constructor({ canvas, trayRowsEl, dragGhost, hintHand, beautifulEl, praiseEl, onComplete }) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext("2d");
+      this.trayRowsEl = trayRowsEl;
+      this.dragGhost = dragGhost;
+      this.hintHand = hintHand;
+      this.beautifulEl = beautifulEl;
+      this.praiseEl = praiseEl;
+      this.onComplete = onComplete;
+
+      this.active = false;
+      this.levelKey = null;
+      this.level = null;
+      this.colorImg = null;
+      this.grayObjImg = null;
+
+      this.colorGroups = new Map();
+      this.gridLookup = new Map();
+      this.cellAnim = new Map();
+      this.flyingBeads = [];
+      this.colorFlashes = [];
+      this.sparkles = [];
+      this.jewelCache = new Map();
+      this.socketCache = new Map();
+      this.graySocketCache = new Map();
+      this.contourCanvas = document.createElement("canvas");
+      this.contourCtx = this.contourCanvas.getContext("2d");
+
+      this.selectedTile = null;
+      this.dragging = null;
+      this.hoveredTile = null;
+      this.springBack = null;
+      this.completing = false;
+      this.completeTime = 0;
+      this.completedGroupsCount = 0;
+      this.landedSoundCount = 0;
+
+      // Slower, more refined top-down golden laser reveal (1050ms)
+      this.revealStart = 0;
+      this.revealDur = 1050;
+      this.revealSparks = [];
+
+      this.isFirstLevel = false;
+      this.tutorialTileId = null;
+      this.tutorialPhase = "none";
+      this.tutorialTimer = null;
+
+      this.boardW = 1080;
+      this.boardH = 1918;
+      this.canvas.width = this.boardW;
+      this.canvas.height = this.boardH;
+      this.cellSize = 26;
+      this.offX = 0;
+      this.offY = 0;
+      this.pivotX = this.boardW * 0.5;
+      this.pivotY = this.boardH * 0.42;
+
+      // Smooth Zoom & Pan camera state (1.0x .. 2.4x)
+      this.minZoom = 1.0;
+      this.maxZoom = 2.4;
+      this.zoom = 1.0;
+      this.targetZoom = 1.0;
+      this.panX = 0;
+      this.panY = 0;
+      this.targetPanX = 0;
+      this.targetPanY = 0;
+      this.panDrag = null;
+      this.pinchState = null;
+
+      this.pinchGuideEl = document.getElementById("pinch-guide");
+      this.pinchGuideTimer = null;
+      this.pinchGuideShown = false;
+
+      // Dedicated offscreen canvas for silhouette-masked completion golden sweep (eliminates square glow 100%!)
+      this.sheenCanvas = document.createElement("canvas");
+      this.sheenCanvas.width = this.boardW;
+      this.sheenCanvas.height = this.boardH;
+      this.sheenCtx = this.sheenCanvas.getContext("2d");
+
+      this.bindEvents();
+      window.addEventListener("resize", () => {
+        if (this.active && this.level) {
+          this.relayout();
+          if (this.tutorialPhase === "select") this.positionHandOnTrayTile(this.tutorialTileId);
+          else if (this.tutorialPhase === "place") this.positionHandOnBoardTile(this.tutorialTileId);
+        }
+      });
+    }
+
+    relayout() {
+      if (!this.level) return;
+      const rect = this.canvas.getBoundingClientRect();
+      const isLandscape = rect.width > rect.height + 20;
+      if (rect.width > 10 && rect.height > 10) {
+        if (isLandscape) {
+          this.boardH = 720;
+          this.boardW = Math.round(720 * (rect.width / rect.height));
+        } else {
+          this.boardW = 720;
+          this.boardH = Math.round(720 * (rect.height / rect.width));
+        }
+        this.canvas.width = this.boardW;
+        this.canvas.height = this.boardH;
+        this.sheenCanvas.width = this.boardW;
+        this.sheenCanvas.height = this.boardH;
+        this.contourCanvas.width = this.boardW;
+        this.contourCanvas.height = this.boardH;
+      }
+
+      if (isLandscape) {
+        // Left-side generous bead canvas; right side holds header + wooden tray + Play Now CTA
+        this.pivotX = this.boardW * 0.285;
+        this.pivotY = this.boardH * 0.51;
+        const availW = this.boardW * 0.44;
+        const availH = this.boardH * 0.74;
+        this.cellSize = Math.min(availW / this.gridCols, availH / this.gridRows);
+      } else {
+        this.pivotX = this.boardW * 0.5;
+        this.pivotY = this.boardH * 0.445;
+        const availW = this.boardW * 0.72;
+        const availH = this.boardH * 0.45;
+        this.cellSize = Math.min(availW / this.gridCols, availH / this.gridRows);
+      }
+
+      this.offX = this.pivotX - (this.gridCols * this.cellSize) * 0.5;
+      this.offY = this.pivotY - (this.gridRows * this.cellSize) * 0.5;
+
+      // Clear cached sockets so they match the updated cellSize cleanly
+      this.jewelCache.clear();
+      this.socketCache.clear();
+      this.graySocketCache.clear();
+
+      // Pre-bake static white die-cut silhouette contour + drop shadow ONCE per layout
+      const cctx = this.contourCtx;
+      cctx.clearRect(0, 0, this.boardW, this.boardH);
+      cctx.save();
+      cctx.shadowColor = "rgba(0, 0, 0, 0.48)";
+      cctx.shadowBlur = 16;
+      cctx.shadowOffsetY = 6;
+      cctx.fillStyle = "rgba(255, 253, 246, 0.96)";
+      const border = Math.max(2.5, this.cellSize * 0.16);
+      for (const [x, y] of this.level.cells) {
+        const dx = this.offX + (x - this.minX) * this.cellSize;
+        const dy = this.offY + (y - this.minY) * this.cellSize;
+        cctx.fillRect(dx - border, dy - border, this.cellSize + border * 2, this.cellSize + border * 2);
+      }
+      cctx.restore();
+    }
+
+    start(levelKey, beadImage, grayObjImage, isFirstLevel = false) {
+      this.levelKey = levelKey;
+      this.level = global.JEWEL_LEVELS[levelKey];
+      this.colorImg = beadImage;
+      if (this.level.renderMode === "beads") {
+        const sheet = document.createElement("canvas");
+        sheet.width = this.level.w * 24; sheet.height = this.level.h * 24;
+        const ctx = sheet.getContext("2d");
+        for (const [x,y,t] of this.level.cells) ctx.drawImage(this.getJewelSprite(t), x*24,y*24,24,24);
+        this.colorImg = sheet;
+      }
+      this.grayObjImg = grayObjImage;
+      this.isFirstLevel = isFirstLevel;
+
+      this.colorGroups.clear();
+      this.gridLookup.clear();
+      this.cellAnim.clear();
+      this.flyingBeads = [];
+      this.colorFlashes = [];
+      this.sparkles = [];
+      this.selectedTile = null;
+      this.resetZoom(true);
+      this.dragging = null;
+      this.hoveredTile = null;
+      this.springBack = null;
+      this.completing = false;
+      this.completeTime = 0;
+      this.completedGroupsCount = 0;
+      this.landedSoundCount = 0;
+      this.active = true;
+      this.beautifulEl.classList.remove("show");
+      this.praiseEl.classList.remove("show");
+
+      let minX = this.level.w, maxX = 0, minY = this.level.h, maxY = 0;
+      for (const [x, y, tile] of this.level.cells) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+        this.gridLookup.set(`${x},${y}`, tile);
+        if (!this.colorGroups.has(tile)) {
+          this.colorGroups.set(tile, { tileId: tile, cells: [], filled: false, placing: false, beadEls: [] });
+        }
+        this.colorGroups.get(tile).cells.push({ x, y });
+      }
+      this.minX = minX;
+      this.minY = minY;
+      this.gridCols = maxX - minX + 1;
+      this.gridRows = maxY - minY + 1;
+
+      this.relayout();
+
+      this.rowSpans = new Map();
+      for (const [x, y] of this.level.cells) {
+        const s = this.rowSpans.get(y) || { minX: x, maxX: x };
+        if (x < s.minX) s.minX = x;
+        if (x > s.maxX) s.maxX = x;
+        this.rowSpans.set(y, s);
+      }
+
+      // Launch refined 1050ms top-down golden laser reveal
+      this.revealStart = performance.now();
+      this.revealSparks = [];
+      for (let i = 0; i < 48; i++) {
+        this.revealSparks.push({
+          nx: 0.08 + Math.random() * 0.84,
+          triggerP: Math.random() * 0.94,
+          r: 3.5 + Math.random() * 7.5,
+          driftY: -26 - Math.random() * 38
+        });
+      }
+      global.ChristmasAudio.playShimmerReveal();
+
+      const sortedGroups = [...this.colorGroups.values()].sort((a, b) => b.cells.length - a.cells.length);
+      this.buildWoodenTray(sortedGroups);
+
+      if (this.tutorialTimer) clearTimeout(this.tutorialTimer);
+      this.hideTutorialHand();
+      this.tutorialTileId = sortedGroups[0].tileId;
+      // Round 1: guide right after laser reveal; Rounds 2 & 3: guide if idle for 2s after reveal!
+      this.scheduleIdleHint(isFirstLevel ? this.revealDur + 60 : this.revealDur + 2000);
+    }
+
+    stop() {
+      this.active = false;
+      this.dragging = null;
+      if (this.tutorialTimer) clearTimeout(this.tutorialTimer);
+      this.hideTutorialHand();
+      this.hidePinchGuide();
+      this.dragGhost.style.display = "none";
+    }
+
+    buildWoodenTray(groups) {
+      this.trayRowsEl.innerHTML = "";
+      const TOTAL_SLOTS = 30;
+      const COLS_PER_ROW = 10;
+
+      const totalCells = groups.reduce((s, g) => s + g.cells.length, 0);
+      let allocs = groups.map((g) => Math.max(5, Math.round((g.cells.length / totalCells) * TOTAL_SLOTS)));
+      let sum = allocs.reduce((a, b) => a + b, 0);
+      while (sum > TOTAL_SLOTS) { allocs[allocs.indexOf(Math.max(...allocs))]--; sum--; }
+      while (sum < TOTAL_SLOTS) { allocs[0]++; sum++; }
+
+      const slots = [];
+      groups.forEach((grp, idx) => {
+        grp.beadEls = [];
+        for (let k = 0; k < allocs[idx]; k++) slots.push(grp.tileId);
+      });
+
+      for (let r = 0; r < 3; r++) {
+        const rowEl = document.createElement("div");
+        rowEl.className = "wood-tray-row";
+        for (let c = 0; c < COLS_PER_ROW; c++) {
+          const tileId = slots[r * COLS_PER_ROW + c];
+          const pal = TILE_PALETTE[tileId] || { hex: "#ccc", hi: "#fff", lo: "#666" };
+          const dimple = document.createElement("div");
+          dimple.className = "wood-dimple";
+
+          const bead = document.createElement("button");
+          bead.type = "button";
+          bead.className = "round-bead";
+          bead.dataset.tile = String(tileId);
+          bead.style.setProperty("--c", pal.hex);
+          bead.style.setProperty("--hi", pal.hi);
+          bead.style.setProperty("--lo", pal.lo);
+          bead.setAttribute("aria-label", `Select ${pal.name} beads`);
+          bead.addEventListener("pointerdown", (e) => this.onBeadPointerDown(e, tileId, bead));
+
+          dimple.appendChild(bead);
+          rowEl.appendChild(dimple);
+          this.colorGroups.get(tileId).beadEls.push(bead);
+        }
+        this.trayRowsEl.appendChild(rowEl);
+      }
+    }
+
+    findBestCellForTile(tileId) {
+      const grp = this.colorGroups.get(tileId);
+      if (!grp || !grp.cells.length) return { x: this.minX, y: this.minY };
+      let sx = 0, sy = 0;
+      for (const c of grp.cells) { sx += c.x; sy += c.y; }
+      const avgX = sx / grp.cells.length;
+      const avgY = sy / grp.cells.length;
+      let best = grp.cells[0], bestScore = -1e9;
+      for (const c of grp.cells) {
+        let same = 0;
+        for (const [dx, dy] of [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[-1,1],[1,-1]]) {
+          if (this.gridLookup.get(`${c.x + dx},${c.y + dy}`) === tileId) same++;
+        }
+        const score = same * 10 - Math.hypot(c.x - avgX, c.y - avgY);
+        if (score > bestScore) { bestScore = score; best = c; }
+      }
+      return best;
+    }
+
+    getNextPendingTile() {
+      if (this.selectedTile != null) {
+        const sel = this.colorGroups.get(this.selectedTile);
+        if (sel && !sel.filled && !sel.placing) return this.selectedTile;
+      }
+      let bestTile = null;
+      let bestCount = -1;
+      for (const [tid, grp] of this.colorGroups.entries()) {
+        if (!grp.filled && !grp.placing && grp.cells.length > bestCount) {
+          bestCount = grp.cells.length;
+          bestTile = tid;
+        }
+      }
+      return bestTile;
+    }
+
+    scheduleIdleHint(delayMs = 2000) {
+      if (this.tutorialTimer) clearTimeout(this.tutorialTimer);
+      this.tutorialTimer = setTimeout(() => {
+        if (!this.active || this.completing || this.dragging) return;
+        const targetTile = this.getNextPendingTile();
+        if (targetTile == null) return;
+        this.tutorialTileId = targetTile;
+        const phase = this.selectedTile === targetTile ? "board" : "tray";
+        this.showTutorialStep(phase, targetTile);
+      }, delayMs);
+    }
+
+    clampPan(px, py, z = this.targetZoom) {
+      if (z <= 1.01) return { x: 0, y: 0 };
+      const maxX = this.boardW * (z - 1) * 0.46;
+      const maxY = this.boardH * (z - 1) * 0.46;
+      return {
+        x: Math.max(-maxX, Math.min(maxX, px)),
+        y: Math.max(-maxY, Math.min(maxY, py))
+      };
+    }
+
+    setZoom(nextZoom, immediate = false) {
+      const z = Math.max(this.minZoom, Math.min(this.maxZoom, Math.round(nextZoom * 20) / 20));
+      this.targetZoom = z;
+      const c = this.clampPan(this.targetPanX, this.targetPanY, z);
+      this.targetPanX = c.x;
+      this.targetPanY = c.y;
+      if (immediate) {
+        this.zoom = z;
+        this.panX = c.x;
+        this.panY = c.y;
+      }
+      this.updateZoomUI();
+    }
+
+    resetZoom(immediate = false) {
+      this.targetPanX = 0;
+      this.targetPanY = 0;
+      this.setZoom(1.0, immediate);
+    }
+
+    showPinchGuide() {
+      if (!this.pinchGuideEl || this.pinchGuideShown) return;
+      this.pinchGuideShown = true;
+      this.hideTutorialHand();
+      this.pinchGuideEl.classList.add("show");
+      if (this.pinchGuideTimer) clearTimeout(this.pinchGuideTimer);
+      this.pinchGuideTimer = setTimeout(() => {
+        this.hidePinchGuide();
+        if (this.active && !this.completing) {
+          this.scheduleIdleHint(2000);
+        }
+      }, 2800);
+    }
+
+    hidePinchGuide() {
+      if (this.pinchGuideTimer) {
+        clearTimeout(this.pinchGuideTimer);
+        this.pinchGuideTimer = null;
+      }
+      if (this.pinchGuideEl) this.pinchGuideEl.classList.remove("show");
+    }
+
+    updateZoomUI() {}
+
+    showTutorialStep(phase, tileId = this.tutorialTileId) {
+      this.tutorialPhase = phase;
+      if (!this.active || this.completing) {
+        this.hideTutorialHand();
+        return;
+      }
+      const grp = this.colorGroups.get(tileId);
+      if (!grp || grp.filled || grp.placing) { this.hideTutorialHand(); return; }
+
+      const layerRect = this.canvas.closest("#puzzle-layer").getBoundingClientRect();
+      if (phase === "tray") {
+        const activeBeads = grp.beadEls.filter((b) => !b.classList.contains("consumed"));
+        const midBead = activeBeads[Math.floor(activeBeads.length * 0.4)] || grp.beadEls[0];
+        if (!midBead) return;
+        const br = midBead.getBoundingClientRect();
+        this.hintHand.style.setProperty("--tx", `${br.left + br.width * 0.5 - layerRect.left}px`);
+        this.hintHand.style.setProperty("--ty", `${br.top + br.height * 0.5 - layerRect.top}px`);
+        this.hintHand.classList.add("active");
+      } else if (phase === "board") {
+        const cell = this.findBestCellForTile(tileId);
+        const rawCx = this.offX + (cell.x - this.minX + 0.5) * this.cellSize;
+        const rawCy = this.offY + (cell.y - this.minY + 0.5) * this.cellSize;
+        const cx = (rawCx - this.pivotX) * this.zoom + this.pivotX + this.panX;
+        const cy = (rawCy - this.pivotY) * this.zoom + this.pivotY + this.panY;
+        const cr = this.canvas.getBoundingClientRect();
+        this.hintHand.style.setProperty("--tx", `${cr.left + (cx / this.boardW) * cr.width - layerRect.left}px`);
+        this.hintHand.style.setProperty("--ty", `${cr.top + (cy / this.boardH) * cr.height - layerRect.top}px`);
+        this.hintHand.classList.add("active");
+      }
+    }
+
+    hideTutorialHand() {
+      this.tutorialPhase = "none";
+      this.hintHand.classList.remove("active");
+    }
+
+    selectColor(tileId) {
+      this.selectedTile = tileId;
+      for (const [tid, grp] of this.colorGroups.entries()) {
+        const isSel = tid === tileId && !grp.filled && !grp.placing;
+        for (const b of grp.beadEls) b.classList.toggle("selected", isSel);
+      }
+    }
+
+    bindEvents() {
+      window.addEventListener("pointermove", (e) => this.onPointerMove(e));
+      window.addEventListener("pointerup", (e) => this.onPointerUp(e));
+      window.addEventListener("pointercancel", (e) => this.onPointerUp(e));
+
+      // Desktop wheel zoom on bead canvas
+      this.canvas.addEventListener("wheel", (e) => {
+        if (!this.active || this.completing) return;
+        e.preventDefault();
+        this.hidePinchGuide();
+        this.setZoom(this.targetZoom + (e.deltaY < 0 ? 0.25 : -0.25));
+      }, { passive: false });
+
+      // Two-finger pinch-to-zoom on mobile touchscreens
+      this.canvas.addEventListener("touchstart", (e) => {
+        if (!this.active || this.completing) return;
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          this.hidePinchGuide();
+          this.panDrag = null;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          this.pinchState = { startDist: Math.max(10, Math.hypot(dx, dy)), startZoom: this.targetZoom };
+        }
+      }, { passive: false });
+
+      this.canvas.addEventListener("touchmove", (e) => {
+        if (!this.pinchState || e.touches.length !== 2) return;
+        e.preventDefault();
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const ratio = Math.hypot(dx, dy) / this.pinchState.startDist;
+        this.setZoom(this.pinchState.startZoom * ratio);
+      }, { passive: false });
+
+      this.canvas.addEventListener("touchend", (e) => {
+        if (e.touches.length < 2) this.pinchState = null;
+      });
+
+      this.canvas.addEventListener("pointerdown", (e) => {
+        if (!this.active || this.completing || this.dragging || this.pinchState) return;
+        // Start potential drag-pan if zoomed in; tap still places beads if movement < 10px!
+        this.panDrag = {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          origPanX: this.targetPanX,
+          origPanY: this.targetPanY,
+          moved: false
+        };
+      });
+    }
+
+    pulseBoardGentle() {
+      this.canvas.classList.remove("gentle-wobble");
+      void this.canvas.offsetWidth;
+      this.canvas.classList.add("gentle-wobble");
+    }
+
+    onBeadPointerDown(e, tileId, beadEl) {
+      if (!this.active || this.completing) return;
+      const grp = this.colorGroups.get(tileId);
+      if (!grp || grp.filled || grp.placing) return;
+
+      e.preventDefault();
+      this.hidePinchGuide();
+      global.ChristmasAudio.unlockAndStartBgm();
+      global.ChristmasAudio.playSelectTray();
+      this.selectColor(tileId);
+
+      // First 2 moves of Round 1: immediate 0s seamless next-step hand guidance! After that: 2s idle guidance.
+      if (this.isFirstLevel && this.completedGroupsCount < 2 && tileId === this.tutorialTileId) {
+        if (this.tutorialTimer) clearTimeout(this.tutorialTimer);
+        this.showTutorialStep("board", tileId);
+      } else {
+        this.hideTutorialHand();
+        this.scheduleIdleHint(2000);
+      }
+
+      const pal = TILE_PALETTE[tileId];
+      this.dragGhost.innerHTML = `<div class="ghost-round-bead" style="--c:${pal.hex};--hi:${pal.hi};--lo:${pal.lo};"></div>`;
+      this.dragging = { tileId, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, beadEl, moved: false };
+    }
+
+    positionGhost(clientX, clientY) {
+      const layerRect = this.canvas.closest("#puzzle-layer").getBoundingClientRect();
+      this.dragGhost.style.transform = `translate(${clientX - layerRect.left}px, ${clientY - layerRect.top}px) translate(-50%, -50%) scale(1.18)`;
+    }
+
+    onPointerMove(e) {
+      // Handle 1-finger drag-pan when zoomed in on the bead board
+      if (this.panDrag && e.pointerId === this.panDrag.pointerId && !this.pinchState) {
+        const dx = e.clientX - this.panDrag.startX;
+        const dy = e.clientY - this.panDrag.startY;
+        if (this.targetZoom > 1.02 && Math.hypot(dx, dy) > 8) {
+          this.panDrag.moved = true;
+          const rect = this.canvas.getBoundingClientRect();
+          const scaleX = this.boardW / Math.max(1, rect.width);
+          const scaleY = this.boardH / Math.max(1, rect.height);
+          const c = this.clampPan(this.panDrag.origPanX + dx * scaleX, this.panDrag.origPanY + dy * scaleY);
+          this.targetPanX = c.x;
+          this.targetPanY = c.y;
+        }
+        return;
+      }
+
+      if (!this.dragging || e.pointerId !== this.dragging.pointerId) return;
+      const dx = e.clientX - this.dragging.startX;
+      const dy = e.clientY - this.dragging.startY;
+      if (!this.dragging.moved && Math.hypot(dx, dy) > 10) {
+        this.dragging.moved = true;
+        this.dragGhost.style.display = "block";
+        this.hideTutorialHand();
+      }
+      if (this.dragging.moved) {
+        this.positionGhost(e.clientX, e.clientY);
+        this.hoveredTile = this.hitTestBoard(e.clientX, e.clientY, this.dragging.tileId);
+      }
+    }
+
+    onPointerUp(e) {
+      // Finish board tap or zoomed drag-pan
+      if (this.panDrag && e.pointerId === this.panDrag.pointerId) {
+        const wasMoved = this.panDrag.moved;
+        this.panDrag = null;
+        if (!wasMoved && this.active && !this.completing && this.selectedTile != null) {
+          const hitTile = this.hitTestBoard(e.clientX, e.clientY, this.selectedTile);
+          if (hitTile === this.selectedTile) {
+            this.hideTutorialHand();
+            if (this.tutorialTimer) clearTimeout(this.tutorialTimer);
+            const tile = this.selectedTile;
+            this.selectColor(null);
+            this.placeColorGroup(tile, e.clientX, e.clientY);
+          } else if (hitTile != null) {
+            global.ChristmasAudio.playWrongTap();
+            this.pulseBoardGentle();
+            this.scheduleIdleHint(2000);
+          }
+        }
+        return;
+      }
+
+      if (!this.dragging || e.pointerId !== this.dragging.pointerId) return;
+      const d = this.dragging;
+      this.dragging = null;
+      this.hoveredTile = null;
+
+      if (!d.moved) {
+        this.dragGhost.style.display = "none";
+        return;
+      }
+
+      const hitTile = this.hitTestBoard(e.clientX, e.clientY, d.tileId);
+      if (hitTile === d.tileId) {
+        this.dragGhost.style.display = "none";
+        this.selectColor(null);
+        this.placeColorGroup(d.tileId, e.clientX, e.clientY);
+      } else {
+        global.ChristmasAudio.playWrongTap();
+        const br = d.beadEl.getBoundingClientRect();
+        const layerRect = this.canvas.closest("#puzzle-layer").getBoundingClientRect();
+        this.springBack = {
+          fromX: e.clientX - layerRect.left,
+          fromY: e.clientY - layerRect.top,
+          toX: br.left + br.width * 0.5 - layerRect.left,
+          toY: br.top + br.height * 0.5 - layerRect.top,
+          start: performance.now(),
+          dur: 220
+        };
+      }
+    }
+
+    hitTestBoard(clientX, clientY, preferTileId = null) {
+      const rect = this.canvas.getBoundingClientRect();
+      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+      const rawX = ((clientX - rect.left) / rect.width) * this.boardW;
+      const rawY = ((clientY - rect.top) / rect.height) * this.boardH;
+      const lx = (rawX - this.pivotX - this.panX) / this.zoom + this.pivotX;
+      const ly = (rawY - this.pivotY - this.panY) / this.zoom + this.pivotY;
+      const gx = Math.floor((lx - this.offX) / this.cellSize) + this.minX;
+      const gy = Math.floor((ly - this.offY) / this.cellSize) + this.minY;
+
+      const exact = this.gridLookup.get(`${gx},${gy}`);
+      if (exact != null && !this.colorGroups.get(exact).filled) {
+        if (preferTileId == null || exact === preferTileId) return exact;
+      }
+      let fallback = exact != null && !this.colorGroups.get(exact).filled ? exact : null;
+      for (let r = 1; r <= 2; r++) {
+        for (let dy = -r; dy <= r; dy++) {
+          for (let dx = -r; dx <= r; dx++) {
+            const t = this.gridLookup.get(`${gx + dx},${gy + dy}`);
+            if (t == null || this.colorGroups.get(t).filled) continue;
+            if (preferTileId != null && t === preferTileId) return t;
+            if (fallback == null) fallback = t;
+          }
+        }
+      }
+      return fallback;
+    }
+
+    // BFS neighbor-wave ordering: spreads continuously across adjacent cells like a smooth ripple/waterfall!
+    orderCellsByWave(cells, dropX, dropY) {
+      const cellMap = new Map();
+      for (const c of cells) cellMap.set(`${c.x},${c.y}`, c);
+
+      // Find nearest cell to tap/drop point as wave seed
+      const distToDrop = (c) => {
+        const cx = this.offX + (c.x - this.minX + 0.5) * this.cellSize;
+        const cy = this.offY + (c.y - this.minY + 0.5) * this.cellSize;
+        return Math.hypot(cx - dropX, cy - dropY);
+      };
+
+      const visited = new Set();
+      const ordered = [];
+      const remaining = [...cells].sort((a, b) => distToDrop(a) - distToDrop(b));
+
+      for (const seed of remaining) {
+        const sk = `${seed.x},${seed.y}`;
+        if (visited.has(sk)) continue;
+        // BFS across this connected island of same-colored cells
+        const queue = [seed];
+        visited.add(sk);
+        let head = 0;
+        while (head < queue.length) {
+          const cur = queue[head++];
+          ordered.push(cur);
+          // 4-connected neighbors first, then diagonals for organic smooth wave front
+          const dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
+          for (const [dx, dy] of dirs) {
+            const nk = `${cur.x + dx},${cur.y + dy}`;
+            if (!visited.has(nk) && cellMap.has(nk)) {
+              visited.add(nk);
+              queue.push(cellMap.get(nk));
+            }
+          }
+        }
+      }
+      return ordered;
+    }
+
+    placeColorGroup(tileId, dropClientX, dropClientY) {
+      const grp = this.colorGroups.get(tileId);
+      if (!grp || grp.filled || grp.placing) return;
+      grp.placing = true;
+
+      const canvasRect = this.canvas.getBoundingClientRect();
+      const toBoardCoords = (clientX, clientY) => {
+        const rx = ((clientX - canvasRect.left) / canvasRect.width) * this.boardW;
+        const ry = ((clientY - canvasRect.top) / canvasRect.height) * this.boardH;
+        return {
+          x: (rx - this.pivotX - this.panX) / this.zoom + this.pivotX,
+          y: (ry - this.pivotY - this.panY) / this.zoom + this.pivotY
+        };
+      };
+      const beadOrigins = grp.beadEls.map((el) => {
+        const br = el.getBoundingClientRect();
+        const pt = toBoardCoords(br.left + br.width * 0.5, br.top + br.height * 0.5);
+        return { el, x: pt.x, y: pt.y };
+      });
+
+      const dropPt = toBoardCoords(dropClientX, dropClientY);
+      const dropX = dropPt.x;
+      const dropY = dropPt.y;
+
+      // Neighbor-wave BFS ordering for satisfying continuous wave-fill!
+      const ordered = this.orderCellsByWave(grp.cells, dropX, dropY);
+
+      const now = performance.now();
+      const n = ordered.length;
+
+      // Juicy, rhythmic zipper cadence — unhurried enough to savor every faceted jewel arc & lock-in!
+      const totalStreamSpan = Math.min(1250, Math.max(580, n * 24));
+      const perCellStep = totalStreamSpan / Math.max(1, n);
+      // Keep flying stream sleek & readable (1 visual jewel per 1-3 cells)
+      const visualStride = n > 80 ? 3 : (n > 42 ? 2 : 1);
+
+      // Consume wooden tray beads strictly LEFT -> RIGHT in sync with the launch stream!
+      beadOrigins.forEach((bo, idx) => {
+        const popDelay = (idx / Math.max(1, beadOrigins.length)) * totalStreamSpan;
+        setTimeout(() => bo.el.classList.add("consumed"), popDelay);
+      });
+
+      let maxEndOffset = 0;
+      ordered.forEach((cell, idx) => {
+        // Map progression strictly left -> right across the tray beads of this color!
+        const trayIdx = Math.min(
+          beadOrigins.length - 1,
+          Math.floor((idx / Math.max(1, n)) * beadOrigins.length)
+        );
+        const src = beadOrigins[trayIdx] || { x: this.boardW * 0.5, y: this.boardH + 100 };
+        const tx = this.offX + (cell.x - this.minX + 0.5) * this.cellSize;
+        const ty = this.offY + (cell.y - this.minY + 0.5) * this.cellSize;
+
+        // Savor-able, fluid flight duration (300-372ms) with crisp magnetic snap-in!
+        const dur = 300 + (idx % 5) * 18;
+        const delay = idx * perCellStep;
+        if (delay + dur > maxEndOffset) maxEndOffset = delay + dur;
+
+        // Sleek, graceful bowed ribbon arc
+        const dx = tx - src.x;
+        const dy = ty - src.y;
+        const bowSign = dx >= 0 ? 1 : -1;
+        const lateralBow = bowSign * (22 + (idx % 4) * 10) + dx * 0.08;
+        const lift = 36 + (idx % 3) * 12;
+
+        this.flyingBeads.push({
+          x: cell.x,
+          y: cell.y,
+          tileId,
+          visual: (idx % visualStride === 0) || idx === n - 1,
+          p0x: src.x,
+          p0y: src.y,
+          p1x: src.x + dx * 0.28 + lateralBow * 0.55,
+          p1y: src.y + dy * 0.22 - lift,
+          p2x: src.x + dx * 0.78 + lateralBow * 0.35,
+          p2y: src.y + dy * 0.78 - lift * 0.45,
+          p3x: tx,
+          p3y: ty,
+          startTime: now + delay,
+          dur,
+          landed: false
+        });
+      });
+
+      setTimeout(() => {
+        grp.filled = true;
+        grp.placing = false;
+        this.completedGroupsCount++;
+
+        // Per-color completion celebration: local color-zone flash + 8 twinkling gold stars along this color's cells!
+        const flashNow = performance.now();
+        this.colorFlashes.push({ tileId, start: flashNow, dur: 380 });
+        const stride = Math.max(1, Math.floor(grp.cells.length / 8));
+        for (let k = 0; k < grp.cells.length && this.sparkles.length < 28; k += stride) {
+          const c = grp.cells[k];
+          this.sparkles.push({
+            x: this.offX + (c.x - this.minX + 0.5) * this.cellSize + (Math.random() - 0.5) * 14,
+            y: this.offY + (c.y - this.minY + 0.5) * this.cellSize + (Math.random() - 0.5) * 14,
+            size: 11 + Math.random() * 10,
+            start: flashNow + Math.random() * 110,
+            dur: 560
+          });
+        }
+
+        if (this.completedGroupsCount < this.colorGroups.size) {
+          // Play per-color completion positive feedback (color-complete)
+          global.ChristmasAudio.playColorComplete();
+          const word = PRAISE_WORDS[(this.completedGroupsCount - 1) % PRAISE_WORDS.length];
+          this.praiseEl.textContent = word;
+          this.praiseEl.classList.remove("show");
+          void this.praiseEl.offsetWidth;
+          this.praiseEl.classList.add("show");
+          setTimeout(() => this.praiseEl.classList.remove("show"), 650);
+          // After completing the first 2 color steps of Round 1, show the two-finger Pinch-to-Zoom guide!
+          if (this.isFirstLevel && this.completedGroupsCount === 2 && !this.pinchGuideShown) {
+            setTimeout(() => {
+              if (this.active && !this.completing) this.showPinchGuide();
+            }, 350);
+          } else {
+            const nextDelay = (this.isFirstLevel && this.completedGroupsCount < 2) ? 120 : 2000;
+            this.scheduleIdleHint(nextDelay);
+          }
+        } else {
+          this.triggerLevelComplete();
+        }
+      }, maxEndOffset + 95);
+    }
+
+    // Evaluate Cubic Bézier at parameter u with juicy lift-off -> smooth glide -> crisp magnetic lock-in!
+    evalMagneticBezier(fb, rawT) {
+      let u;
+      if (rawT < 0.18) {
+        const k = rawT / 0.18;
+        u = 0.10 * k * k;
+      } else if (rawT < 0.74) {
+        const k = (rawT - 0.18) / 0.56;
+        u = 0.10 + 0.66 * Math.pow(k, 1.15);
+      } else {
+        const k = (rawT - 0.74) / 0.26;
+        u = 0.76 + 0.24 * (1 - Math.pow(1 - k, 3.2));
+      }
+      const inv = 1 - u;
+      const x = inv*inv*inv*fb.p0x + 3*inv*inv*u*fb.p1x + 3*inv*u*u*fb.p2x + u*u*u*fb.p3x;
+      const y = inv*inv*inv*fb.p0y + 3*inv*inv*u*fb.p1y + 3*inv*u*u*fb.p2y + u*u*u*fb.p3y;
+      return { x, y, u };
+    }
+
+    triggerLevelComplete() {
+      if (!this.active || this.completing) return;
+      this.resetZoom(false);
+      this.completing = true;
+      this.completeTime = performance.now();
+      global.ChristmasAudio.playLevelComplete();
+      this.beautifulEl.classList.add("show");
+
+      setTimeout(() => {
+        if (!this.active) return;
+        this.beautifulEl.classList.remove("show");
+        this.onComplete && this.onComplete(this.levelKey);
+      }, 1180);
+    }
+
+    // Helper: mix hex color with white (amount > 0) or black (amount < 0)
+    shadeHex(hex, amount) {
+      const h = hex.replace("#", "");
+      let r = parseInt(h.slice(0, 2), 16);
+      let g = parseInt(h.slice(2, 4), 16);
+      let b = parseInt(h.slice(4, 6), 16);
+      if (amount >= 0) {
+        r = Math.round(r + (255 - r) * amount);
+        g = Math.round(g + (255 - g) * amount);
+        b = Math.round(b + (255 - b) * amount);
+      } else {
+        const k = 1 + amount;
+        r = Math.round(r * k);
+        g = Math.round(g * k);
+        b = Math.round(b * k);
+      }
+      return `rgb(${Math.max(0, Math.min(255, r))}, ${Math.max(0, Math.min(255, g))}, ${Math.max(0, Math.min(255, b))})`;
+    }
+
+    // Pre-rendered 96x96 8-facet circular cut-jewel bead sprite (exact match to reference!)
+    getJewelSprite(tileId) {
+      if (this.jewelCache.has(tileId)) return this.jewelCache.get(tileId);
+      const pal = TILE_PALETTE[tileId] || { hex: "#0f853a", hi: "#42c771", lo: "#054d1e" };
+      const S = 96;
+      const c = document.createElement("canvas");
+      c.width = S;
+      c.height = S;
+      const g = c.getContext("2d");
+      const cx = S * 0.5;
+      const cy = S * 0.5;
+      const r = S * 0.44;
+      const ir = r * 0.54; // inner crown polygon radius
+
+      // Soft contact shadow sitting inside socket
+      g.save();
+      g.fillStyle = "rgba(28, 16, 8, 0.28)";
+      g.beginPath();
+      g.arc(cx, cy + 2.5, r * 1.01, 0, Math.PI * 2);
+      g.fill();
+
+      // Clip to exact circular jewel silhouette
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.clip();
+
+      // Base fill
+      g.fillStyle = pal.hex;
+      g.fillRect(0, 0, S, S);
+
+      // 8 crisp diamond-cut pavilion/bezel facets around the perimeter (top brightest -> bottom deepest!)
+      const facetShades = [
+        this.shadeHex(pal.hi, 0.26),   // top (12 o'clock) — brightest catchlight
+        this.shadeHex(pal.hex, 0.16),  // upper-right
+        this.shadeHex(pal.hex, -0.08), // right
+        this.shadeHex(pal.lo, -0.06),  // lower-right
+        this.shadeHex(pal.lo, -0.28),  // bottom (6 o'clock) — deepest rich jewel shadow
+        this.shadeHex(pal.lo, -0.10),  // lower-left
+        this.shadeHex(pal.hex, -0.02), // left
+        this.shadeHex(pal.hi, 0.08)    // upper-left
+      ];
+      const step = (Math.PI * 2) / 8;
+      const startOffset = -Math.PI * 0.5 - step * 0.5; // center facet 0 directly at 12 o'clock
+
+      for (let i = 0; i < 8; i++) {
+        const a0 = startOffset + i * step;
+        const a1 = a0 + step;
+        g.fillStyle = facetShades[i];
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a0) * ir, cy + Math.sin(a0) * ir);
+        g.lineTo(cx + Math.cos(a0) * (r + 2), cy + Math.sin(a0) * (r + 2));
+        g.lineTo(cx + Math.cos(a1) * (r + 2), cy + Math.sin(a1) * (r + 2));
+        g.lineTo(cx + Math.cos(a1) * ir, cy + Math.sin(a1) * ir);
+        g.closePath();
+        g.fill();
+      }
+
+      // Central 4-part diamond-cut crown table (crisp geometric gem reflections!)
+      const crownAngles = [-Math.PI * 0.5, 0, Math.PI * 0.5, Math.PI];
+      const crownColors = [
+        this.shadeHex(pal.hi, 0.14),   // upper-right quadrant
+        this.shadeHex(pal.hex, -0.12), // lower-right quadrant
+        this.shadeHex(pal.lo, -0.08),  // lower-left quadrant
+        this.shadeHex(pal.hex, 0.08)   // upper-left quadrant
+      ];
+      for (let i = 0; i < 4; i++) {
+        const a0 = crownAngles[i];
+        const a1 = crownAngles[(i + 1) % 4];
+        const am = a0 + Math.PI * 0.25;
+        g.fillStyle = crownColors[i];
+        g.beginPath();
+        g.moveTo(cx, cy);
+        g.lineTo(cx + Math.cos(a0) * ir, cy + Math.sin(a0) * ir);
+        g.lineTo(cx + Math.cos(am) * ir, cy + Math.sin(am) * ir);
+        g.lineTo(cx + Math.cos(a1) * ir, cy + Math.sin(a1) * ir);
+        g.closePath();
+        g.fill();
+      }
+
+      // Crisp inner facet highlight lines on top edge
+      g.strokeStyle = "rgba(255, 255, 255, 0.28)";
+      g.lineWidth = 1.2;
+      g.beginPath();
+      g.moveTo(cx - ir, cy);
+      g.lineTo(cx, cy - ir);
+      g.lineTo(cx + ir, cy);
+      g.stroke();
+
+      g.restore();
+
+      // Crisp dark jewel outer rim for sharp separation against the cream lattice!
+      g.strokeStyle = this.shadeHex(pal.lo, -0.35);
+      g.lineWidth = 2.4;
+      g.beginPath();
+      g.arc(cx, cy, r - 0.8, 0, Math.PI * 2);
+      g.stroke();
+
+      this.jewelCache.set(tileId, c);
+      return c;
+    }
+
+    // Pre-rendered 96x96 cream-lattice recessed circular pegboard cell (exact match to reference!)
+    getSocketSprite(tileId, isHighlighted, isFilledBase = false) {
+      const key = `${tileId}_${isHighlighted ? 1 : 0}_${isFilledBase ? 1 : 0}`;
+      if (this.socketCache.has(key)) return this.socketCache.get(key);
+      const pal = TILE_PALETTE[tileId] || { hex: "#999", hi: "#ddd", lo: "#555", gray: 140 };
+      const S = 96;
+      const c = document.createElement("canvas");
+      c.width = S;
+      c.height = S;
+      const g = c.getContext("2d");
+      const cx = S * 0.5;
+      const cy = S * 0.5;
+
+      // 1. Bright raised cream/ivory grid lattice frame (exact match to reference board!)
+      g.fillStyle = isFilledBase ? "#f3ece1" : (isHighlighted ? "#faf2e4" : "#efe8dd");
+      g.fillRect(0, 0, S, S);
+
+      // 2. Recessed square inner well inside the cream lattice
+      const pad = 6.5;
+      const ws = S - pad * 2;
+      if (isFilledBase) {
+        // Warm tan-cream recessed square behind placed circular jewel (matches reference!)
+        g.fillStyle = "#dfd0be";
+      } else if (isHighlighted) {
+        g.fillStyle = this.shadeHex(pal.hex, 0.28);
+      } else {
+        // Subtle monochrome tone modulation so gray pattern silhouette reads clearly while keeping warm tactile feel!
+        const t = (pal.gray - 70) / (218 - 70); // 0 (darkest) -> 1 (lightest)
+        const wr = Math.round(136 + t * 94);
+        const wg = Math.round(130 + t * 92);
+        const wb = Math.round(124 + t * 88);
+        g.fillStyle = `rgb(${wr}, ${wg}, ${wb})`;
+      }
+      g.fillRect(pad, pad, ws, ws);
+
+      // Subtle top/left inner square bevel shadow
+      g.fillStyle = "rgba(55, 36, 20, 0.14)";
+      g.fillRect(pad, pad, ws, 3);
+      g.fillRect(pad, pad, 3, ws);
+
+      // 3. Large smooth recessed circular dimple inside the square well!
+      const r = S * 0.375;
+      if (isFilledBase) {
+        g.fillStyle = "#cbb7a1";
+      } else if (isHighlighted) {
+        const grad = g.createRadialGradient(cx + r * 0.25, cy + r * 0.28, r * 0.1, cx - r * 0.15, cy - r * 0.15, r * 1.15);
+        grad.addColorStop(0, this.shadeHex(pal.hi, 0.35));
+        grad.addColorStop(0.65, pal.hex);
+        grad.addColorStop(1, pal.lo);
+        g.fillStyle = grad;
+      } else {
+        const t = (pal.gray - 70) / (218 - 70);
+        const fr = Math.round(108 + t * 96);
+        const fg = Math.round(102 + t * 94);
+        const fb = Math.round(96 + t * 90);
+        const dr = Math.max(40, fr - 34);
+        const dg = Math.max(36, fg - 34);
+        const db = Math.max(34, fb - 32);
+        const grad = g.createRadialGradient(cx + r * 0.28, cy + r * 0.28, r * 0.1, cx - r * 0.2, cy - r * 0.2, r * 1.15);
+        grad.addColorStop(0, `rgb(${Math.min(248, fr + 14)}, ${Math.min(245, fg + 14)}, ${Math.min(240, fb + 14)})`);
+        grad.addColorStop(0.58, `rgb(${fr}, ${fg}, ${fb})`);
+        grad.addColorStop(1, `rgb(${dr}, ${dg}, ${db})`);
+        g.fillStyle = grad;
+      }
+      g.beginPath();
+      g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.fill();
+
+      // Deep curved top-left concave inner shadow crescent (exact match to reference dimples!)
+      g.strokeStyle = isHighlighted ? "rgba(0, 0, 0, 0.34)" : "rgba(48, 30, 18, 0.44)";
+      g.lineWidth = 4.2;
+      g.beginPath();
+      g.arc(cx, cy, r - 1.5, Math.PI * 0.82, Math.PI * 1.88);
+      g.stroke();
+
+      // Soft bottom-right cream rim highlight
+      g.strokeStyle = "rgba(255, 250, 242, 0.72)";
+      g.lineWidth = 2.6;
+      g.beginPath();
+      g.arc(cx, cy, r - 0.5, -Math.PI * 0.12, Math.PI * 0.80);
+      g.stroke();
+
+      this.socketCache.set(key, c);
+      return c;
+    }
+
+    // Original official square faceted bead cell sliced directly from bead_*.png (full color, zero white gaps!)
+    drawCellFromSheet(ctx, sheet, gx, gy, dx, dy, size) {
+      const sw = sheet.width / this.level.w;
+      const sh = sheet.height / this.level.h;
+      ctx.drawImage(sheet, gx * sw, gy * sh, sw, sh, dx, dy, size, size);
+    }
+
+    // Pre-cached 64x64 monochrome deep-recessed pegboard socket (eliminates 18,000 gradient allocations/sec on mobile!)
+    getGraySocketSprite(tileId, isHighlighted) {
+      const key = `${tileId}_${isHighlighted ? 1 : 0}`;
+      if (this.graySocketCache.has(key)) return this.graySocketCache.get(key);
+      const pal = TILE_PALETTE[tileId] || { hex: "#999", hi: "#ddd", lo: "#555", gray: 140 };
+      const S = 64;
+      const c = document.createElement("canvas");
+      c.width = S;
+      c.height = S;
+      const g = c.getContext("2d");
+      const pad = 1.2;
+      const s = S - pad * 2;
+      const cx = S * 0.5;
+      const cy = S * 0.5;
+      const r = s * 0.39;
+
+      if (isHighlighted) {
+        g.fillStyle = pal.hex;
+        g.fillRect(pad, pad, s, s);
+        g.strokeStyle = "rgba(0, 0, 0, 0.22)";
+        g.lineWidth = 2;
+        g.strokeRect(pad, pad, s, s);
+        g.fillStyle = pal.lo || "rgba(0,0,0,0.32)";
+        g.beginPath();
+        g.arc(cx, cy, r, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = "rgba(255, 252, 240, 0.42)";
+        g.beginPath();
+        g.arc(cx + r * 0.12, cy + r * 0.14, r * 0.78, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = "rgba(0, 0, 0, 0.42)";
+        g.lineWidth = 4.5;
+        g.beginPath();
+        g.arc(cx, cy, r - 1, Math.PI * 0.85, Math.PI * 1.85);
+        g.stroke();
+        g.strokeStyle = "rgba(255, 255, 255, 0.75)";
+        g.lineWidth = 3.5;
+        g.beginPath();
+        g.arc(cx, cy, r - 0.5, -Math.PI * 0.12, Math.PI * 0.82);
+        g.stroke();
+      } else {
+        const gv = pal.gray;
+        g.fillStyle = `rgb(${gv}, ${gv}, ${gv})`;
+        g.fillRect(pad, pad, s, s);
+        g.strokeStyle = `rgba(0, 0, 0, ${gv > 165 ? 0.22 : 0.36})`;
+        g.lineWidth = 2;
+        g.strokeRect(pad, pad, s, s);
+        g.fillStyle = `rgba(255, 255, 255, ${gv > 165 ? 0.32 : 0.16})`;
+        g.fillRect(pad + 1, pad + 1, s - 2, 2.5);
+
+        const darkRim = Math.max(18, gv - 52);
+        const midFloor = Math.max(26, gv - 28);
+        const lightFloor = Math.min(250, gv + 14);
+        const holeGrad = g.createRadialGradient(
+          cx + r * 0.28, cy + r * 0.28, r * 0.08,
+          cx - r * 0.18, cy - r * 0.18, r * 1.15
+        );
+        holeGrad.addColorStop(0, `rgb(${lightFloor}, ${lightFloor}, ${lightFloor})`);
+        holeGrad.addColorStop(0.55, `rgb(${midFloor}, ${midFloor}, ${midFloor})`);
+        holeGrad.addColorStop(1, `rgb(${darkRim}, ${darkRim}, ${darkRim})`);
+        g.fillStyle = holeGrad;
+        g.beginPath();
+        g.arc(cx, cy, r, 0, Math.PI * 2);
+        g.fill();
+
+        g.strokeStyle = `rgba(0, 0, 0, ${gv > 175 ? 0.36 : 0.54})`;
+        g.lineWidth = 4.8;
+        g.beginPath();
+        g.arc(cx, cy, r - 1, Math.PI * 0.84, Math.PI * 1.86);
+        g.stroke();
+
+        g.strokeStyle = `rgba(255, 255, 255, ${gv > 170 ? 0.78 : 0.44})`;
+        g.lineWidth = 3.5;
+        g.beginPath();
+        g.arc(cx, cy, r - 0.5, -Math.PI * 0.12, Math.PI * 0.82);
+        g.stroke();
+      }
+      this.graySocketCache.set(key, c);
+      return c;
+    }
+
+    drawGrayPegSocket(ctx, dx, dy, size, tileId, isHighlighted) {
+      ctx.drawImage(this.getGraySocketSprite(tileId, isHighlighted), dx, dy, size, size);
+    }
+
+    drawFourPointFlare(ctx, x, y, r, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      const g = ctx.createRadialGradient(0, 0, 1, 0, 0, r * 1.4);
+      g.addColorStop(0, `rgba(255, 255, 245, ${alpha})`);
+      g.addColorStop(0.4, `rgba(255, 224, 120, ${alpha * 0.72})`);
+      g.addColorStop(1, "rgba(255, 200, 60, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 1.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(255, 255, 245, ${alpha})`;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r * 1.35 : r * 0.16;
+        const ang = (i * Math.PI) / 4;
+        if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+        else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    updateAndDraw(nowMs) {
+      if (!this.active) return;
+
+      if (this.springBack) {
+        const t = Math.min(1, (nowMs - this.springBack.start) / this.springBack.dur);
+        const ease = 1 - Math.pow(1 - t, 3);
+        const x = this.springBack.fromX + (this.springBack.toX - this.springBack.fromX) * ease;
+        const y = this.springBack.fromY + (this.springBack.toY - this.springBack.fromY) * ease;
+        this.dragGhost.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${1.18 - 0.18 * ease})`;
+        if (t >= 1) { this.dragGhost.style.display = "none"; this.springBack = null; }
+      }
+
+      const ctx = this.ctx;
+      ctx.clearRect(0, 0, this.boardW, this.boardH);
+
+      // Smooth spring interpolation for Zoom & Pan camera
+      this.zoom += (this.targetZoom - this.zoom) * 0.22;
+      this.panX += (this.targetPanX - this.panX) * 0.22;
+      this.panY += (this.targetPanY - this.panY) * 0.22;
+      if (Math.abs(this.targetZoom - this.zoom) < 0.002) this.zoom = this.targetZoom;
+      if (Math.abs(this.targetPanX - this.panX) < 0.25) this.panX = this.targetPanX;
+      if (Math.abs(this.targetPanY - this.panY) < 0.25) this.panY = this.targetPanY;
+
+      // Process bead landings & trigger EXACT landing-frame ASMR official SFX!
+      const stillFlying = [];
+      for (const fb of this.flyingBeads) {
+        if (nowMs >= fb.startTime + fb.dur) {
+          if (!fb.landed) {
+            fb.landed = true;
+            this.cellAnim.set(`${fb.x},${fb.y}`, { landedAt: nowMs });
+            global.ChristmasAudio.playBeadPop(this.landedSoundCount++);
+          }
+        } else {
+          stillFlying.push(fb);
+        }
+      }
+      this.flyingBeads = stillFlying;
+
+      const bw = this.gridCols * this.cellSize;
+      const bh = this.gridRows * this.cellSize;
+      const revealP = Math.min(1, (nowMs - this.revealStart) / this.revealDur);
+      const activeHighlightTile = this.hoveredTile != null ? this.hoveredTile : this.selectedTile;
+
+      ctx.save();
+      // Apply smooth Zoom & Pan camera transform around the pegboard pivot across the full unclipped canvas!
+      if (this.zoom !== 1 || this.panX !== 0 || this.panY !== 0) {
+        ctx.translate(this.pivotX + this.panX, this.pivotY + this.panY);
+        ctx.scale(this.zoom, this.zoom);
+        ctx.translate(-this.pivotX, -this.pivotY);
+      }
+      if (this.completing) {
+        const ct = (nowMs - this.completeTime) * 0.001;
+        const bounce = ct < 0.32 ? 1 + Math.sin((ct / 0.32) * Math.PI) * 0.06 : 1;
+        ctx.translate(this.pivotX, this.pivotY);
+        ctx.scale(bounce, bounce);
+        ctx.translate(-this.pivotX, -this.pivotY);
+      }
+
+      const drawFloatingBeadSilhouette = () => {
+        // Single GPU blit of pre-baked white die-cut contour + drop shadow (60fps mobile smooth!)
+        ctx.drawImage(this.contourCanvas, 0, 0);
+
+        if (this.completing) {
+          // Draw exact original completed artwork + SILHOUETTE-MASKED diagonal golden sheen!
+          const sctx = this.sheenCtx;
+          sctx.clearRect(0, 0, this.boardW, this.boardH);
+          sctx.globalCompositeOperation = "source-over";
+          const sw = this.colorImg.width / this.level.w;
+          const sh = this.colorImg.height / this.level.h;
+          sctx.drawImage(
+            this.colorImg,
+            this.minX * sw, this.minY * sh, this.gridCols * sw, this.gridRows * sh,
+            this.offX, this.offY, bw, bh
+          );
+
+          const ct = (nowMs - this.completeTime) * 0.001;
+          const sweep = Math.min(1, ct / 0.85);
+          if (sweep < 1) {
+            sctx.globalCompositeOperation = "source-atop";
+            const diagPos = (sweep * 2.2 - 0.6) * this.boardW;
+            const grad = sctx.createLinearGradient(diagPos - 105, 0, diagPos + 105, this.boardH * 0.72);
+            grad.addColorStop(0, "rgba(255, 244, 185, 0)");
+            grad.addColorStop(0.5, "rgba(255, 252, 224, 0.62)");
+            grad.addColorStop(1, "rgba(255, 244, 185, 0)");
+            sctx.fillStyle = grad;
+            sctx.fillRect(this.offX, this.offY, bw, bh);
+            sctx.globalCompositeOperation = "source-over";
+          }
+
+          ctx.drawImage(this.sheenCanvas, 0, 0);
+          return;
+        }
+
+        const pulse = 0.72 + 0.28 * Math.sin(nowMs * 0.008);
+        for (const grp of this.colorGroups.values()) {
+          const isHL = activeHighlightTile === grp.tileId && !grp.filled && !grp.placing;
+          for (const c of grp.cells) {
+            const dx = this.offX + (c.x - this.minX) * this.cellSize;
+            const dy = this.offY + (c.y - this.minY) * this.cellSize;
+            const anim = this.cellAnim.get(`${c.x},${c.y}`);
+
+            if (grp.filled || anim) {
+              // Full-color original square faceted bead from bead_*.png (cell background fully colored, zero white gaps!)
+              if (anim && nowMs - anim.landedAt < 110) {
+                const p = (nowMs - anim.landedAt) / 110;
+                const sc = p < 0.45
+                  ? 0.90 + (p / 0.45) * 0.21
+                  : 1.11 - ((p - 0.45) / 0.55) * 0.11;
+                const s = this.cellSize * sc;
+                const ox = dx - (s - this.cellSize) * 0.5;
+                const oy = dy - (s - this.cellSize) * 0.5;
+                this.drawCellFromSheet(ctx, this.colorImg, c.x, c.y, ox, oy, s);
+                ctx.fillStyle = `rgba(255, 255, 255, ${(1 - p) * 0.52})`;
+                ctx.fillRect(ox, oy, s, s);
+              } else {
+                this.drawCellFromSheet(ctx, this.colorImg, c.x, c.y, dx, dy, this.cellSize + 0.35);
+                if (anim && nowMs - anim.landedAt < 260) {
+                  const gp = (nowMs - anim.landedAt - 110) / 150;
+                  ctx.fillStyle = `rgba(255, 252, 232, ${Math.sin(gp * Math.PI) * 0.24})`;
+                  ctx.fillRect(dx, dy, this.cellSize, this.cellSize);
+                }
+              }
+            } else {
+              ctx.globalAlpha = isHL ? pulse : 1;
+              this.drawGrayPegSocket(ctx, dx, dy, this.cellSize, grp.tileId, isHL);
+              ctx.globalAlpha = 1;
+            }
+          }
+        }
+      };
+
+      // 1. REFINED 1050ms 12°-TILTED GOLDEN LASER REVEAL + HERO-TO-BOARD SETTLE!
+      if (revealP < 1 && this.grayObjImg) {
+        const easeP = revealP < 0.5 ? 2 * revealP * revealP : 1 - Math.pow(-2 * revealP + 2, 2) / 2;
+        // Gentle hero-scale settle (1.07 -> 1.0) across the sweep for cinematic polish!
+        const settleRaw = Math.max(0, Math.min(1, (revealP - 0.1) / 0.8));
+        const settleEase = settleRaw < 0.5 ? 2 * settleRaw * settleRaw : 1 - Math.pow(-2 * settleRaw + 2, 2) / 2;
+        const heroScale = 1.07 - 0.07 * settleEase;
+
+        ctx.save();
+        ctx.translate(this.boardW * 0.5, this.boardH * 0.5);
+        ctx.scale(heroScale, heroScale);
+        ctx.translate(-this.boardW * 0.5, -this.boardH * 0.5);
+
+        // 12% diagonal wave slope across the silhouette
+        const tiltSlope = 0.12;
+        const midX = this.offX + bw * 0.5;
+        const splitY = this.offY - bw * tiltSlope * 0.5 + (bh + bw * tiltSlope) * easeP;
+        const yAtX = (x) => splitY + (x - midX) * tiltSlope;
+
+        // Bottom: outgoing gray Vintage illustration clipped cleanly below the 12° wave line
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, yAtX(0));
+        ctx.lineTo(this.boardW, yAtX(this.boardW));
+        ctx.lineTo(this.boardW, this.boardH);
+        ctx.lineTo(0, this.boardH);
+        ctx.closePath();
+        ctx.clip();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+        ctx.shadowBlur = 22;
+        ctx.shadowOffsetY = 10;
+        const imgW = this.grayObjImg.naturalWidth || bw;
+        const imgH = this.grayObjImg.naturalHeight || bh;
+        const fitScale = Math.min(bw / imgW, bh / imgH);
+        const fitW = imgW * fitScale;
+        const fitH = imgH * fitScale;
+        const fitX = this.offX + (bw - fitW) * 0.5;
+        const fitY = this.offY + (bh - fitH) * 0.5;
+        ctx.drawImage(this.grayObjImg, fitX, fitY, fitW, fitH);
+        ctx.restore();
+
+        // Top: incoming frameless monochrome gray bead silhouette clipped above the 12° wave line
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(this.boardW, 0);
+        ctx.lineTo(this.boardW, yAtX(this.boardW));
+        ctx.lineTo(0, yAtX(0));
+        ctx.closePath();
+        ctx.clip();
+        drawFloatingBeadSilhouette();
+        ctx.restore();
+
+        // Crystallization shimmer band right along the tilted laser wave!
+        ctx.save();
+        for (const [cx, cy] of this.level.cells) {
+          const dx = this.offX + (cx - this.minX) * this.cellSize;
+          const dy = this.offY + (cy - this.minY) * this.cellSize;
+          const distPx = yAtX(dx + this.cellSize * 0.5) - (dy + this.cellSize * 0.5);
+          if (distPx >= 0 && distPx <= this.cellSize * 2.5) {
+            const alpha = (1 - distPx / (this.cellSize * 2.5)) * (0.48 + 0.32 * Math.sin(nowMs * 0.025 + cx * 1.7));
+            ctx.fillStyle = `rgba(255, 248, 200, ${alpha})`;
+            ctx.fillRect(dx + 1, dy + 1, this.cellSize - 2, this.cellSize - 2);
+          }
+        }
+        ctx.restore();
+
+        const curGridY = Math.min(this.minY + this.gridRows - 1, Math.max(this.minY, Math.floor((splitY - this.offY) / this.cellSize) + this.minY));
+        const span = this.rowSpans.get(curGridY) || { minX: this.minX, maxX: this.minX + this.gridCols - 1 };
+        const leftX = this.offX + (span.minX - this.minX) * this.cellSize - 10;
+        const rightX = this.offX + (span.maxX - this.minX + 1) * this.cellSize + 10;
+        const leftY = yAtX(leftX);
+        const rightY = yAtX(rightX);
+        const beamAng = Math.atan2(rightY - leftY, rightX - leftX);
+        const beamLen = Math.hypot(rightX - leftX, rightY - leftY);
+
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        ctx.save();
+        ctx.translate(leftX, leftY);
+        ctx.rotate(beamAng);
+        const beamGlow = ctx.createLinearGradient(0, -22, 0, 22);
+        beamGlow.addColorStop(0, "rgba(255, 224, 120, 0)");
+        beamGlow.addColorStop(0.5, "rgba(255, 238, 165, 0.88)");
+        beamGlow.addColorStop(1, "rgba(255, 224, 120, 0)");
+        ctx.fillStyle = beamGlow;
+        ctx.fillRect(-16, -22, beamLen + 32, 44);
+        ctx.fillStyle = "rgba(255, 253, 238, 0.98)";
+        ctx.fillRect(0, -3, beamLen, 6);
+        ctx.restore();
+
+        const flareSize = 24 + Math.sin(revealP * Math.PI) * 14;
+        this.drawFourPointFlare(ctx, leftX, leftY, flareSize, 0.98);
+        this.drawFourPointFlare(ctx, rightX, rightY, flareSize, 0.98);
+
+        for (const sp of this.revealSparks) {
+          const age = revealP - sp.triggerP;
+          if (age < 0 || age > 0.35) continue;
+          const a = Math.sin((age / 0.35) * Math.PI);
+          this.drawFourPointFlare(ctx, this.offX + sp.nx * bw, this.offY + sp.triggerP * bh + age * sp.driftY, sp.r * 0.65, a * 0.9);
+        }
+        ctx.restore();
+        ctx.restore();
+        ctx.restore();
+        return;
+      }
+
+      // 2. Normal frameless silhouette render
+      drawFloatingBeadSilhouette();
+
+      // 2B. Per-color completion local flash & twinkling contour stars!
+      if (this.colorFlashes.length) {
+        const aliveFlashes = [];
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        for (const cf of this.colorFlashes) {
+          const t = (nowMs - cf.start) / cf.dur;
+          if (t >= 1) continue;
+          const alpha = Math.sin(t * Math.PI) * 0.42;
+          const grp = this.colorGroups.get(cf.tileId);
+          if (grp) {
+            ctx.fillStyle = `rgba(255, 248, 200, ${alpha})`;
+            for (const c of grp.cells) {
+              const dx = this.offX + (c.x - this.minX) * this.cellSize;
+              const dy = this.offY + (c.y - this.minY) * this.cellSize;
+              ctx.fillRect(dx, dy, this.cellSize, this.cellSize);
+            }
+          }
+          aliveFlashes.push(cf);
+        }
+        ctx.restore();
+        this.colorFlashes = aliveFlashes;
+      }
+
+      if (this.sparkles.length) {
+        const aliveSparks = [];
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        for (const sp of this.sparkles) {
+          if (nowMs < sp.start) { aliveSparks.push(sp); continue; }
+          const t = (nowMs - sp.start) / sp.dur;
+          if (t >= 1) continue;
+          const a = Math.sin(t * Math.PI);
+          this.drawFourPointFlare(ctx, sp.x, sp.y - t * 14, sp.size * (0.45 + a * 0.75), a * 0.95);
+          aliveSparks.push(sp);
+        }
+        ctx.restore();
+        this.sparkles = aliveSparks;
+      }
+
+      // 3. VIDEO-MATCHED SLEEK BEAD STREAM WITH TAPERED WHITE COMET STREAKS & 3D ELEVATION SHADOW!
+      for (const fb of this.flyingBeads) {
+        if (!fb.visual || nowMs < fb.startTime) continue;
+        const rawT = Math.min(1, (nowMs - fb.startTime) / fb.dur);
+        const pal = TILE_PALETTE[fb.tileId];
+        const pos = this.evalMagneticBezier(fb, rawT);
+
+        // Clean tapered translucent-white comet tail directly behind the bead (exact match to reference video!)
+        const tailT = Math.max(0, rawT - 0.24);
+        if (rawT > 0.04) {
+          const tailPos = this.evalMagneticBezier(fb, tailT);
+          const midPos = this.evalMagneticBezier(fb, (rawT + tailT) * 0.5);
+          const dx = pos.x - tailPos.x;
+          const dy = pos.y - tailPos.y;
+          const len = Math.hypot(dx, dy);
+          if (len > 4) {
+            const nx = -dy / len;
+            const ny = dx / len;
+            const headW = this.cellSize * 0.34;
+            const streakGrad = ctx.createLinearGradient(pos.x, pos.y, tailPos.x, tailPos.y);
+            streakGrad.addColorStop(0, "rgba(255, 255, 255, 0.72)");
+            streakGrad.addColorStop(0.45, "rgba(255, 255, 255, 0.30)");
+            streakGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+            ctx.save();
+            ctx.fillStyle = streakGrad;
+            ctx.beginPath();
+            ctx.moveTo(pos.x + nx * headW, pos.y + ny * headW);
+            ctx.quadraticCurveTo(midPos.x + nx * headW * 0.45, midPos.y + ny * headW * 0.45, tailPos.x, tailPos.y);
+            ctx.quadraticCurveTo(midPos.x - nx * headW * 0.45, midPos.y - ny * headW * 0.45, pos.x - nx * headW, pos.y - ny * headW);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // Crisp 8-facet circular cut-jewel in flight (identical to locked-in pegboard jewel!)
+        const arcHeight = Math.sin(rawT * Math.PI);
+        const jewelSprite = this.getJewelSprite(fb.tileId);
+        ctx.save();
+        ctx.translate(pos.x, pos.y);
+        const drawS = this.cellSize * (1.12 + arcHeight * 0.24);
+        // Subtle elevation drop shadow while airborne
+        ctx.fillStyle = "rgba(20, 10, 6, 0.25)";
+        ctx.beginPath();
+        ctx.arc(arcHeight * 4, arcHeight * 8 + 2, drawS * 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.drawImage(jewelSprite, -drawS * 0.5, -drawS * 0.5, drawS, drawS);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+  }
+
+  global.JewelPuzzle = JewelPuzzle;
+})(window);
+
+
+/* === js/main.js === */
+// Jewel Bloom Christmas Reverse Hidden-Object Playable Ad — Master Controller (V2 Polished)
+(function (global) {
+  const SCENE_W = 1080;
+  const SCENE_H = 1918;
+  const LAND_W = 1600;
+  const LAND_H = 900;
+
+  const OBJECT_DEFS = global.__TEMPLATE__.objects;
+
+  class PlayableGame {
+    constructor() {
+      this.state = "FIND"; // FIND | FLY_IN | PUZZLE | FLY_BACK | CELEBRATE | ENDCARD
+      this.itemStatus = { gingerbread: "pending", stocking: "pending", gift: "pending" };
+      this.restoredCount = 0;
+      this.postTwoRedirectPending = false;
+      this.postTwoRedirectFired = false;
+      this.images = {};
+      this.particles = [];
+      this.flightAnim = null;
+      this.morphWave = null;
+      this.idleTimer = null;
+
+      this.stage = document.getElementById("stage");
+      this.sceneWrapper = document.getElementById("scene-wrapper");
+      this.objectsLayer = document.getElementById("objects-layer");
+      this.uiTop = document.getElementById("ui-top");
+      this.uiBottom = document.getElementById("ui-bottom");
+      this.progressPill = document.getElementById("progress-pill");
+      this.sceneHand = document.getElementById("scene-hand");
+      this.puzzleLayer = document.getElementById("puzzle-layer");
+      this.celebrationBanner = document.getElementById("celebration-banner");
+      this.endcardLayer = document.getElementById("endcard-layer");
+      this.ctaHand = document.getElementById("cta-hand");
+      this.ctaHandTimer = null;
+      this.muteBtn = document.getElementById("mute-btn");
+      this.storeToast = document.getElementById("store-toast");
+
+      this.ambient = new global.AmbientScene(document.getElementById("ambient-canvas"));
+
+      this.fxCanvas = document.getElementById("fx-canvas");
+      this.fxCtx = this.fxCanvas.getContext("2d");
+      this.fxCanvas.width = SCENE_W;
+      this.fxCanvas.height = SCENE_H;
+
+      this.puzzle = new global.JewelPuzzle({
+        canvas: document.getElementById("bead-canvas"),
+        trayRowsEl: document.getElementById("wood-tray-rows"),
+        dragGhost: document.getElementById("drag-ghost"),
+        hintHand: document.getElementById("puzzle-hand"),
+        beautifulEl: document.getElementById("beautiful-badge"),
+        praiseEl: document.getElementById("praise-badge"),
+        onComplete: (key) => this.onPuzzleComplete(key)
+      });
+
+      this.objElements = {};
+      this.preloadAndStart();
+    }
+
+    loadImg(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(img);
+        img.src = src;
+      });
+    }
+
+    async preloadAndStart() {
+      const entries = [];
+      for (const def of Object.values(OBJECT_DEFS)) {
+        entries.push([def.id + "_gray", def.graySrc]);
+        entries.push([def.id + "_color", def.colorSrc]);
+        entries.push([def.id + "_bead", def.beadSrc]);
+      }
+      await Promise.all(
+        entries.map(async ([k, src]) => {
+          this.images[k] = await this.loadImg(src);
+        })
+      );
+
+      this.setupSceneObjects();
+      this.bindUI();
+      // Shortened idle guide interval to 1.0s!
+      this.scheduleIdleGuide(global.__TEMPLATE__.settings.hintDelay);
+
+      let last = performance.now();
+      const loop = (now) => {
+        const dt = Math.min(0.05, (now - last) * 0.001);
+        last = now;
+        // Pause ambient canvas redraws while puzzle is active so mobile GPU caches the blurred backdrop at 60fps!
+        if (this.state !== "PUZZLE") {
+          if (global.__TEMPLATE__.settings.ambient) this.ambient.updateAndDraw(dt, now);
+        }
+        this.puzzle.updateAndDraw(now);
+        this.updateAndDrawFX(dt, now);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    isLandscape() {
+      const rect = this.stage ? this.stage.getBoundingClientRect() : null;
+      if (rect && rect.width > 10 && rect.height > 10) {
+        return rect.width > rect.height + 20;
+      }
+      return window.innerWidth > window.innerHeight + 20 && window.innerHeight <= 540;
+    }
+
+    getSceneDims() {
+      return this.isLandscape() ? { w: LAND_W, h: LAND_H } : { w: SCENE_W, h: SCENE_H };
+    }
+
+    getObjBox(id) {
+      const def = OBJECT_DEFS[id];
+      return this.isLandscape() ? def.land : def;
+    }
+
+    relayoutScene() {
+      const dims = this.getSceneDims();
+      if (this.fxCanvas.width !== dims.w || this.fxCanvas.height !== dims.h) {
+        this.fxCanvas.width = dims.w;
+        this.fxCanvas.height = dims.h;
+      }
+      for (const def of Object.values(OBJECT_DEFS)) {
+        const entry = this.objElements[def.id];
+        if (!entry) continue;
+        const box = this.getObjBox(def.id);
+        entry.el.style.left = `${(box.x / dims.w) * 100}%`;
+        entry.el.style.top = `${(box.y / dims.h) * 100}%`;
+        entry.el.style.width = `${(box.w / dims.w) * 100}%`;
+        entry.el.style.height = `${(box.h / dims.h) * 100}%`;
+      }
+      if (this.sceneHand.classList.contains("show") && this.guidedObjId) {
+        const box = this.getObjBox(this.guidedObjId);
+        const cyRatio = this.guidedObjId === "stocking" ? 0.54 : 0.5;
+        this.sceneHand.style.left = `${((box.x + box.w * 0.5) / dims.w) * 100}%`;
+        this.sceneHand.style.top = `${((box.y + box.h * cyRatio) / dims.h) * 100}%`;
+      }
+    }
+
+    setupSceneObjects() {
+      this.objectsLayer.innerHTML = "";
+      for (const def of Object.values(OBJECT_DEFS)) {
+        const el = document.createElement("div");
+        el.className = "scene-obj";
+        el.dataset.id = def.id;
+
+        const img = document.createElement("img");
+        img.src = def.graySrc;
+        img.alt = def.label;
+        img.draggable = false;
+        el.appendChild(img);
+
+        el.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          this.onObjectTap(def.id, e);
+        });
+
+        this.objectsLayer.appendChild(el);
+        this.objElements[def.id] = { el, img };
+      }
+      this.relayoutScene();
+      window.addEventListener("resize", () => this.relayoutScene());
+
+      // Gentle non-punishing background tap ripple
+      this.objectsLayer.addEventListener("pointerdown", (e) => {
+        if (this.state !== "FIND") return;
+        global.ChristmasAudio.unlockAndStartBgm();
+        global.ChristmasAudio.playWrongTap();
+        const rect = this.stage.getBoundingClientRect();
+        const ripple = document.createElement("div");
+        ripple.className = "soft-ripple";
+        ripple.style.left = `${e.clientX - rect.left}px`;
+        ripple.style.top = `${e.clientY - rect.top}px`;
+        this.stage.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 460);
+        // Re-arm 2s idle finger guide after any missed tap
+        this.scheduleIdleGuide(2000);
+      });
+    }
+
+    bindUI() {
+      this.muteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        global.ChristmasAudio.unlockAndStartBgm();
+        const muted = global.ChristmasAudio.toggleMute();
+        this.muteBtn.textContent = muted ? "🔇" : "🔊";
+      });
+
+      // Global Playable Ad Redirect Rules (Capture Phase):
+      // 1) After End Card appears -> tapping ANYWHERE on screen redirects (except mute & replay).
+      // 2) After completing 2 objects -> next tap anywhere redirects ONCE, then returning lets the player finish the 3rd object!
+      this.stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("#mute-btn")) return;
+
+        if (this.state === "ENDCARD" && global.__TEMPLATE__.settings.endcardFullscreen) {
+          if (e.target.closest("#replay-btn")) return;
+          e.preventDefault();
+          e.stopPropagation();
+          global.ChristmasAudio.playTap();
+          global.PlayableSDK.openStore("endcard_fullscreen");
+          return;
+        }
+
+        if (this.postTwoRedirectPending && !this.postTwoRedirectFired && this.state === "FIND") {
+          if (e.target.closest("#bottom-cta-btn")) return;
+          this.postTwoRedirectPending = false;
+          this.postTwoRedirectFired = true;
+          e.preventDefault();
+          e.stopPropagation();
+          global.ChristmasAudio.playTap();
+          global.PlayableSDK.openStore("after_two_objects");
+          // Re-arm 2s idle finger guide so returning players get guided straight to the 3rd object!
+          this.scheduleIdleGuide(2000);
+          return;
+        }
+      }, true);
+
+      // Explicit Bottom CTA Banner button -> Store redirect at ANY time during gameplay
+      const bottomCta = document.getElementById("bottom-cta-btn");
+      if (bottomCta) {
+        bottomCta.addEventListener("click", (e) => {
+          e.stopPropagation();
+          global.ChristmasAudio.playTap();
+          global.PlayableSDK.openStore("bottom_cta");
+        });
+      }
+
+      // End Card CTA & Scene cards -> Store redirect
+      document.getElementById("cta-btn").addEventListener("click", () => {
+        global.ChristmasAudio.playTap();
+        global.PlayableSDK.openStore("endcard_cta");
+      });
+
+      document.querySelectorAll(".scene-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          global.ChristmasAudio.playTap();
+          global.PlayableSDK.openStore("endcard_scene_" + card.dataset.scene);
+        });
+      });
+
+      document.getElementById("replay-btn").addEventListener("click", () => {
+        this.resetGame();
+      });
+
+      global.addEventListener("playable:storeFallback", () => {
+        this.storeToast.textContent = "Opening App Store — Jewel Bloom";
+        this.storeToast.classList.add("show");
+        setTimeout(() => this.storeToast.classList.remove("show"), 2200);
+      });
+    }
+
+    clearIdleGuide() {
+      if (this.idleTimer) {
+        clearTimeout(this.idleTimer);
+        this.idleTimer = null;
+      }
+      this.sceneHand.classList.remove("show");
+      Object.values(this.objElements).forEach(({ el }) => el.classList.remove("guided"));
+    }
+
+    scheduleIdleGuide(delayMs) {
+      this.clearIdleGuide();
+      if (this.state !== "FIND") return;
+      const targetId = this.itemStatus.stocking === "pending"
+        ? "stocking"
+        : (this.itemStatus.gingerbread === "pending" ? "gingerbread" : (this.itemStatus.gift === "pending" ? "gift" : null));
+      if (!targetId) return;
+
+      this.idleTimer = setTimeout(() => {
+        if (this.state !== "FIND" || this.itemStatus[targetId] !== "pending") return;
+        this.guidedObjId = targetId;
+        const dims = this.getSceneDims();
+        const box = this.getObjBox(targetId);
+        this.objElements[targetId].el.classList.add("guided");
+        // Show rotated finger pointer dead-center on the next target object on ALL rounds if idle!
+        const cxRatio = 0.5;
+        const cyRatio = targetId === "stocking" ? 0.54 : 0.5;
+        this.sceneHand.style.left = `${((box.x + box.w * cxRatio) / dims.w) * 100}%`;
+        this.sceneHand.style.top = `${((box.y + box.h * cyRatio) / dims.h) * 100}%`;
+        this.sceneHand.classList.add("show");
+      }, delayMs);
+    }
+
+    spawnGoldSparkles(cx, cy, count = 14, spread = 85) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 65 + Math.random() * 175;
+        this.particles.push({
+          x: cx + (Math.random() - 0.5) * spread * 0.35,
+          y: cy + (Math.random() - 0.5) * spread * 0.35,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 40,
+          r: 4 + Math.random() * 6.5,
+          life: 0,
+          dur: 0.4 + Math.random() * 0.3,
+          color: Math.random() > 0.3 ? "#ffe580" : "#ffffff"
+        });
+      }
+    }
+
+    onObjectTap(id) {
+      if (this.state !== "FIND") return;
+      if (this.itemStatus[id] !== "pending") return;
+
+      global.ChristmasAudio.unlockAndStartBgm();
+      this.clearIdleGuide();
+
+      this.state = "FLY_IN";
+      this.itemStatus[id] = "coloring";
+      global.PlayableSDK.trackEvent("object_found", { id });
+
+      const dims = this.getSceneDims();
+      const box = this.getObjBox(id);
+      const { el } = this.objElements[id];
+
+      // 1. Crisp 180ms "Found Pop" anticipation bounce + 14-star radial burst before flying to foreground!
+      global.ChristmasAudio.playObjectFound();
+      const cx = box.x + box.w * 0.5;
+      const cy = box.y + box.h * 0.5;
+      for (let i = 0; i < 14; i++) {
+        const ang = (i / 14) * Math.PI * 2 + Math.random() * 0.3;
+        const spd = 115 + Math.random() * 145;
+        this.particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 45,
+          r: 5 + Math.random() * 6.5,
+          life: 0,
+          dur: 0.44 + Math.random() * 0.26,
+          color: i % 3 === 0 ? "#ffffff" : "#ffe478"
+        });
+      }
+      el.classList.add("found-pop");
+
+      setTimeout(() => {
+        if (this.state !== "FLY_IN") return;
+        // Hide original object cleanly right as flight launches -> ZERO duplicate or ghosting!
+        el.classList.remove("found-pop");
+        el.classList.add("hidden-in-flight");
+
+        // Smooth background dim/blur + fade Top Banner + collapse collection bar (keep Play Now always clickable!)
+        this.sceneWrapper.classList.add("dimmed");
+        this.uiTop.classList.add("ui-hidden");
+        this.uiBottom.classList.add("puzzle-compact");
+
+        // Snappy arc flight to center foreground (460ms), preserving exact natural aspect ratio
+        global.ChristmasAudio.playFlyWhoosh(true);
+        const land = this.isLandscape();
+        const startCx = box.x + box.w * 0.5;
+        const startCy = box.y + box.h * 0.5;
+        const endCx = land ? dims.w * 0.36 : dims.w * 0.5;
+        const endCy = land ? dims.h * 0.50 : dims.h * 0.415;
+        const targetScale = land
+          ? Math.min(390 / box.w, 460 / box.h)
+          : Math.min(540 / box.w, 580 / box.h);
+
+        this.flightAnim = {
+          id,
+          img: this.images[id + "_gray"],
+          w: box.w,
+          h: box.h,
+          startX: startCx,
+          startY: startCy,
+          ctrlX: (startCx + endCx) * 0.5 + (startCx < dims.w * 0.5 ? -85 : 85),
+          ctrlY: Math.min(startCy, endCy) - (land ? 110 : 165),
+          endX: endCx,
+          endY: endCy,
+          startScale: 1.06,
+          endScale: targetScale,
+          startTime: performance.now(),
+          dur: 460,
+          onDone: () => this.enterPuzzle(id)
+        };
+      }, 180);
+    }
+
+    enterPuzzle(id) {
+      // Seamless handoff into top-down sparkling shimmer reveal!
+      this.state = "PUZZLE";
+      this.puzzleLayer.classList.add("active");
+      this.puzzle.start(
+        id,
+        this.images[id + "_bead"],
+        this.images[id + "_gray"],
+        this.restoredCount === 0
+      );
+    }
+
+    onPuzzleComplete(id) {
+      if (this.state !== "PUZZLE") return;
+      this.state = "FLY_BACK";
+      global.PlayableSDK.trackEvent("puzzle_complete", { id });
+
+      const dims = this.getSceneDims();
+      const land = this.isLandscape();
+      const waveCx = land ? dims.w * 0.36 : dims.w * 0.5;
+      const waveCy = land ? dims.h * 0.50 : dims.h * 0.445;
+
+      this.morphWave = {
+        cx: waveCx,
+        cy: waveCy,
+        startTime: performance.now(),
+        dur: 380
+      };
+      this.spawnGoldSparkles(waveCx, waveCy, 18, 190);
+
+      this.puzzle.stop();
+      this.puzzleLayer.classList.remove("active");
+
+      // Restore background clarity & restore Top Banner + full Bottom Collection Bar
+      this.sceneWrapper.classList.remove("dimmed");
+      this.uiTop.classList.remove("ui-hidden");
+      this.uiBottom.classList.remove("puzzle-compact", "ui-hidden");
+
+      const box = this.getObjBox(id);
+      const startCx = waveCx;
+      const startCy = land ? dims.h * 0.50 : dims.h * 0.415;
+      const endCx = box.x + box.w * 0.5;
+      const endCy = box.y + box.h * 0.5;
+      const startScale = land
+        ? Math.min(390 / box.w, 460 / box.h)
+        : Math.min(540 / box.w, 580 / box.h);
+
+      global.ChristmasAudio.playFlyWhoosh(false);
+
+      this.flightAnim = {
+        id,
+        img: this.images[id + "_color"],
+        w: box.w,
+        h: box.h,
+        startX: startCx,
+        startY: startCy,
+        ctrlX: (startCx + endCx) * 0.5 + (endCx < dims.w * 0.5 ? -90 : 90),
+        ctrlY: Math.min(startCy, endCy) - (land ? 110 : 165),
+        endX: endCx,
+        endY: endCy,
+        startScale,
+        endScale: 1,
+        startTime: performance.now(),
+        dur: 520,
+        onDone: () => this.onObjectReturned(id)
+      };
+    }
+
+    // Synchronized landing: colored scene object + bottom collection icon + progress count + chime all fire together!
+    onObjectReturned(id) {
+      const def = OBJECT_DEFS[id];
+      const { el, img } = this.objElements[id];
+
+      img.src = def.colorSrc;
+      el.classList.remove("hidden-in-flight");
+      el.classList.add("restored", "land-pop");
+      this.itemStatus[id] = "restored";
+
+      this.spawnGoldSparkles(def.x + def.w * 0.5, def.y + def.h * 0.5, 18, 95);
+
+      this.restoredCount++;
+      this.updateCollectionTray(id);
+
+      const enablePostTwoRedirect = global.__TEMPLATE__.settings.redirectAfterTwoObjects;
+      if (this.restoredCount >= 3) {
+        setTimeout(() => this.triggerGrandCelebration(), 550);
+      } else {
+        this.state = "FIND";
+        if (enablePostTwoRedirect && this.restoredCount === 2 && !this.postTwoRedirectFired) {
+          this.postTwoRedirectPending = true;
+        }
+        // Strengthened 2s idle finger guide on Rounds 2 & 3 if player pauses!
+        this.scheduleIdleGuide(2000);
+      }
+    }
+
+    updateCollectionTray(id) {
+      const slot = document.querySelector(`.collect-slot[data-slot="${id}"]`);
+      if (slot) {
+        slot.classList.add("collected", "slot-flash");
+        // Expanding golden celebration ring around the collected slot!
+        const burst = document.createElement("span");
+        burst.className = "slot-sparkle-burst";
+        slot.appendChild(burst);
+        setTimeout(() => burst.remove(), 680);
+        setTimeout(() => slot.classList.remove("slot-flash"), 700);
+      }
+      this.progressPill.textContent = `${this.restoredCount}/3`;
+      this.progressPill.classList.add("bump");
+      setTimeout(() => this.progressPill.classList.remove("bump"), 340);
+      if (this.restoredCount >= 3) {
+        this.progressPill.classList.add("is-complete");
+      }
+      global.ChristmasAudio.playCollectSuccess();
+    }
+
+    triggerGrandCelebration() {
+      this.state = "CELEBRATE";
+      global.PlayableSDK.trackEvent("scene_restored", { count: 3 });
+      this.ambient.startCelebration();
+      global.ChristmasAudio.playGrandCelebration();
+
+      const dims = this.getSceneDims();
+      this.spawnGoldSparkles(dims.w * 0.3, dims.h * 0.35, 18, 220);
+      this.spawnGoldSparkles(dims.w * 0.62, dims.h * 0.45, 18, 220);
+
+      // No "Christmas Restored!" popup banner and no End Card fanfare SFX — transition smoothly to End Card!
+      setTimeout(() => {
+        if (this.state !== "CELEBRATE") return;
+        this.state = "ENDCARD";
+        this.endcardLayer.classList.add("show");
+        global.PlayableSDK.trackEvent("endcard_shown");
+        if (this.ctaHandTimer) clearTimeout(this.ctaHandTimer);
+        this.ctaHandTimer = setTimeout(() => {
+          if (this.state === "ENDCARD" && this.ctaHand) {
+            this.ctaHand.classList.add("is-visible");
+          }
+        }, 550);
+      }, 750);
+    }
+
+    resetGame() {
+      this.state = "FIND";
+      this.restoredCount = 0;
+      this.postTwoRedirectPending = false;
+      this.postTwoRedirectFired = false;
+      this.itemStatus = { gingerbread: "pending", stocking: "pending", gift: "pending" };
+      this.ambient.celebrating = false;
+      if (this.ctaHandTimer) clearTimeout(this.ctaHandTimer);
+      if (this.ctaHand) this.ctaHand.classList.remove("is-visible");
+      this.endcardLayer.classList.remove("show");
+      this.celebrationBanner.classList.remove("show");
+      this.sceneWrapper.classList.remove("dimmed");
+      this.uiTop.classList.remove("ui-hidden");
+      this.uiBottom.classList.remove("puzzle-compact", "ui-hidden");
+      this.progressPill.textContent = "0/3";
+      this.progressPill.classList.remove("is-complete");
+
+      document.querySelectorAll(".collect-slot").forEach((s) => {
+        s.classList.remove("collected", "slot-flash");
+      });
+      for (const def of Object.values(OBJECT_DEFS)) {
+        const { el, img } = this.objElements[def.id];
+        img.src = def.graySrc;
+        el.classList.remove("restored", "land-pop", "hidden-in-flight", "guided");
+      }
+      this.scheduleIdleGuide(global.__TEMPLATE__.settings.hintDelay);
+    }
+
+    updateAndDrawFX(dt, nowMs) {
+      const ctx = this.fxCtx;
+      ctx.clearRect(0, 0, this.fxCanvas.width, this.fxCanvas.height);
+
+      if (this.flightAnim) {
+        const f = this.flightAnim;
+        const rawT = Math.min(1, (nowMs - f.startTime) / f.dur);
+        const t = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+        const inv = 1 - t;
+        const x = inv * inv * f.startX + 2 * inv * t * f.ctrlX + t * t * f.endX;
+        const y = inv * inv * f.startY + 2 * inv * t * f.ctrlY + t * t * f.endY;
+        const sc = f.startScale + (f.endScale - f.startScale) * t;
+        const pop = rawT < 0.16 ? 1 + Math.sin((rawT / 0.16) * Math.PI) * 0.14 : 1;
+        const drawW = f.w * sc * pop;
+        const drawH = f.h * sc * pop;
+
+        ctx.save();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+        ctx.shadowBlur = 22 * sc;
+        ctx.shadowOffsetY = 10;
+        ctx.drawImage(f.img, x - drawW * 0.5, y - drawH * 0.5, drawW, drawH);
+        ctx.restore();
+
+        if (Math.random() < 0.4) {
+          this.particles.push({
+            x: x + (Math.random() - 0.5) * 40,
+            y: y + (Math.random() - 0.5) * 40,
+            vx: (Math.random() - 0.5) * 28,
+            vy: -14 - Math.random() * 22,
+            r: 3 + Math.random() * 4,
+            life: 0,
+            dur: 0.32,
+            color: "#ffe788"
+          });
+        }
+
+        if (rawT >= 1) {
+          const cb = f.onDone;
+          this.flightAnim = null;
+          cb && cb();
+        }
+      }
+
+      if (this.morphWave) {
+        const mw = this.morphWave;
+        const t = Math.min(1, (nowMs - mw.startTime) / mw.dur);
+        const rad = 60 + t * 360;
+        const alpha = (1 - t) * 0.68;
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        const g = ctx.createRadialGradient(mw.cx, mw.cy, rad * 0.45, mw.cx, mw.cy, rad);
+        g.addColorStop(0, "rgba(255, 240, 170, 0)");
+        g.addColorStop(0.7, `rgba(255, 234, 150, ${alpha})`);
+        g.addColorStop(1, "rgba(255, 220, 110, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(mw.cx, mw.cy, rad, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        if (t >= 1) this.morphWave = null;
+      }
+
+      if (this.particles.length) {
+        const alive = [];
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        for (const p of this.particles) {
+          p.life += dt;
+          if (p.life >= p.dur) continue;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 120 * dt;
+          const a = 1 - p.life / p.dur;
+          this.ambient.drawFourPointStar(ctx, p.x, p.y, p.r * (0.5 + a * 0.7), p.color);
+          alive.push(p);
+        }
+        ctx.restore();
+        this.particles = alive;
+      }
+    }
+  }
+
+  global.addEventListener("DOMContentLoaded", () => {
+    global.PlayableSDK.init(() => {
+      global.__playable = new PlayableGame();
+    });
+  });
+})(window);
+
+  </script>
+</body>
+</html>
